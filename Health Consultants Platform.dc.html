@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; background:#FAF9F7; -webkit-font-smoothing:antialiased; }
+    * { box-sizing:border-box; }
+    input, select, button, textarea { font-family:inherit; }
+    input:focus, select:focus { outline:2px solid #B01E36; outline-offset:1px; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+    @keyframes slideIn { from { opacity:0; transform:translateX(24px); } to { opacity:1; transform:none; } }
+    @keyframes popIn { from { opacity:0; transform:translateY(10px) scale(0.985); } to { opacity:1; transform:none; } }
+    @keyframes dotPulse { 0%,80%,100% { opacity:0.25; } 40% { opacity:1; } }
+    ::-webkit-scrollbar { width:10px; height:10px; }
+    ::-webkit-scrollbar-thumb { background:#DDDAD3; border-radius:6px; border:2px solid #FAF9F7; }
+    ::-webkit-scrollbar-track { background:transparent; }
+  </style>
+</helmet>
+
+<div style="font-family:'Instrument Sans',sans-serif; color:#181B1E; font-size:14px; line-height:1.5; height:100vh; overflow:hidden;">
+
+  <!-- ============ LOGIN ============ -->
+  <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="Login" style="height:100vh; display:grid; grid-template-columns: 1.1fr 1fr;">
+      <div style="background:#181B1E; color:#FAF9F7; display:flex; flex-direction:column; justify-content:space-between; padding:56px 64px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="width:34px; height:34px; background:#B01E36; border-radius:8px; display:grid; place-items:center; font-family:'Schibsted Grotesk',sans-serif; font-weight:700; font-size:15px; color:#fff;">HC</div>
+          <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:16px; letter-spacing:-0.01em;">Health Consultants</div>
+        </div>
+        <div style="max-width:520px;">
+          <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:44px; line-height:1.12; letter-spacing:-0.025em; text-wrap:pretty;">Your book, already read.</div>
+          <div style="margin-top:20px; font-size:16px; color:#B9BDB9; line-height:1.6; text-wrap:pretty;">Overnight, Copilot ingested carrier data, rolled your models forward, and flagged what actually needs you. Sign in to review and approve.</div>
+          <div style="margin-top:36px; display:flex; gap:28px;">
+            <div><div style="font-family:'Spline Sans Mono',monospace; font-size:22px; font-weight:600;">3</div><div style="font-size:12.5px; color:#8E938F; margin-top:2px;">approvals waiting</div></div>
+            <div style="width:1px; background:#33373A;"></div>
+            <div><div style="font-family:'Spline Sans Mono',monospace; font-size:22px; font-weight:600;">4</div><div style="font-size:12.5px; color:#8E938F; margin-top:2px;">items flagged overnight</div></div>
+            <div style="width:1px; background:#33373A;"></div>
+            <div><div style="font-family:'Spline Sans Mono',monospace; font-size:22px; font-weight:600;">17</div><div style="font-size:12.5px; color:#8E938F; margin-top:2px;">files ingested by agents</div></div>
+          </div>
+        </div>
+        <div style="font-size:12px; color:#6E7470;">Medical &amp; Rx Underwriting Intelligence · Internal platform</div>
+      </div>
+      <div style="display:grid; place-items:center; padding:40px;">
+        <div style="width:380px; animation:fadeUp 0.4s ease both;">
+          <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:24px; letter-spacing:-0.02em;">Sign in</div>
+          <div style="color:#5C6468; margin-top:6px; font-size:13.5px;">Use your Health Consultants account.</div>
+          <div style="margin-top:28px; display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <div style="font-size:12.5px; font-weight:600; color:#454B4E; margin-bottom:6px;">Email</div>
+              <input type="email" defaultValue="dana.kim@healthconsultants.com" style="width:100%; padding:11px 13px; border:1px solid #D9D6CF; border-radius:9px; font-size:14px; background:#fff; color:#181B1E;">
+            </div>
+            <div>
+              <div style="font-size:12.5px; font-weight:600; color:#454B4E; margin-bottom:6px;">Password</div>
+              <input type="password" defaultValue="••••••••••" style="width:100%; padding:11px 13px; border:1px solid #D9D6CF; border-radius:9px; font-size:14px; background:#fff; color:#181B1E;">
+            </div>
+            <button onClick="{{ doLogin }}" style="margin-top:6px; background:#B01E36; color:#fff; border:none; border-radius:9px; padding:12px; font-size:14px; font-weight:600; cursor:pointer;" style-hover="background:#931A2E;">Sign in</button>
+            <button style="background:#fff; color:#181B1E; border:1px solid #D9D6CF; border-radius:9px; padding:11px; font-size:13.5px; font-weight:600; cursor:pointer;" style-hover="background:#F4F2EE;">Continue with company SSO</button>
+          </div>
+          <div style="margin-top:24px; font-size:12px; color:#8E938F;">Protected health information. Access is logged.</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ APP SHELL ============ -->
+  <sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; height:100vh;">
+
+      <!-- Sidebar -->
+      <div style="width:236px; flex-shrink:0; border-right:1px solid #E8E5DF; display:flex; flex-direction:column; padding:20px 12px 14px;">
+        <div style="display:flex; align-items:center; gap:10px; padding:0 10px;">
+          <div style="width:28px; height:28px; background:#B01E36; border-radius:7px; display:grid; place-items:center; font-family:'Schibsted Grotesk',sans-serif; font-weight:700; font-size:12.5px; color:#fff;">HC</div>
+          <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:14.5px; letter-spacing:-0.01em;">Health Consultants</div>
+        </div>
+        <div style="margin-top:26px; display:flex; flex-direction:column; gap:2px;">
+          <sc-for list="{{ navItems }}" as="nv" hint-placeholder-count="4">
+            <div onClick="{{ nv.go }}" style="display:flex; align-items:center; gap:11px; padding:9px 10px; border-radius:9px; cursor:pointer; background:{{ nv.bg }};" style-hover="background:#F0EEE8;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{ nv.iconColor }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ nv.icon }}"></path></svg>
+              <div style="font-size:13.5px; font-weight:{{ nv.weight }}; color:{{ nv.color }}; flex:1;">{{ nv.label }}</div>
+              <sc-if value="{{ nv.badge }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#B01E36; color:#fff; font-size:11px; font-weight:600; border-radius:99px; padding:1px 7px; font-family:'Spline Sans Mono',monospace;">{{ nv.badge }}</div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:30px; padding:0 10px; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#9AA09B;">Your book</div>
+        <div style="margin-top:8px; display:flex; flex-direction:column; gap:1px; overflow:auto; flex:1;">
+          <sc-for list="{{ bookNav }}" as="b" hint-placeholder-count="6">
+            <div onClick="{{ b.go }}" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:8px; cursor:pointer; background:{{ b.bg }};" style-hover="background:#F0EEE8;">
+              <div style="width:6px; height:6px; border-radius:99px; background:{{ b.dot }}; flex-shrink:0;"></div>
+              <div style="font-size:13px; color:{{ b.color }}; font-weight:{{ b.weight }}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ b.name }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="border-top:1px solid #E8E5DF; padding:12px 10px 0; display:flex; align-items:center; gap:10px;">
+          <div style="width:32px; height:32px; border-radius:99px; background:#181B1E; color:#fff; display:grid; place-items:center; font-size:12px; font-weight:600;">DK</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:13px; font-weight:600;">Dana Kim</div>
+            <div style="font-size:11.5px; color:#8E938F;">Senior Actuary</div>
+          </div>
+          <div style="width:8px; height:8px; border-radius:99px; background:#1E7A4D;" title="Online"></div>
+        </div>
+      </div>
+
+      <!-- Main column -->
+      <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+        <!-- Topbar -->
+        <div style="height:60px; flex-shrink:0; border-bottom:1px solid #E8E5DF; display:flex; align-items:center; gap:14px; padding:0 24px;">
+          <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:16px; letter-spacing:-0.01em; flex:1;">{{ screenTitle }}</div>
+          <div style="display:flex; align-items:center;">
+            <sc-for list="{{ presence }}" as="p" hint-placeholder-count="3">
+              <div title="{{ p.name }}" style="width:28px; height:28px; border-radius:99px; background:{{ p.bg }}; color:#fff; display:grid; place-items:center; font-size:11px; font-weight:600; border:2px solid #FAF9F7; margin-left:-6px;">{{ p.t }}</div>
+            </sc-for>
+          </div>
+          <button onClick="{{ toggleCopilot }}" style="display:flex; align-items:center; gap:8px; background:{{ copilotBtnBg }}; color:{{ copilotBtnColor }}; border:1px solid #D9D2EE; border-radius:99px; padding:7px 15px; font-size:13px; font-weight:600; cursor:pointer;" style-hover="background:#E6E4F8;">
+            <span style="font-size:13px;">✦</span> Copilot
+          </button>
+        </div>
+
+        <!-- Scrollable content -->
+        <div style="flex:1; overflow:auto;">
+
+          <!-- ===== DASHBOARD ===== -->
+          <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+            <div data-screen-label="Dashboard" style="max-width:1060px; margin:0 auto; padding:36px 32px 64px; animation:fadeUp 0.35s ease both;">
+              <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:30px; letter-spacing:-0.025em;">Good morning, Dana.</div>
+              <div style="margin-top:6px; color:#5C6468; font-size:14px;">Friday, June 12, 2026 · Copilot rolled your book forward overnight — <span style="color:#181B1E; font-weight:600;">{{ awaitingCount }} approvals</span> and <span style="color:#181B1E; font-weight:600;">4 flags</span> need you.</div>
+
+              <div style="margin-top:32px; font-size:11.5px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#9AA09B;">Flagged overnight</div>
+              <div style="margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <sc-for list="{{ alerts }}" as="al" hint-placeholder-count="4">
+                  <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:18px 18px 16px; display:flex; flex-direction:column; gap:8px;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <div style="font-size:11px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:{{ al.tagColor }}; background:{{ al.tagBg }}; border-radius:5px; padding:2px 7px;">{{ al.tag }}</div>
+                      <div style="font-size:12.5px; color:#8E938F;">{{ al.client }}</div>
+                    </div>
+                    <div style="font-size:13.5px; color:#33383B; line-height:1.55; text-wrap:pretty; flex:1;"><span style="color:#5550C7; font-weight:600;">✦</span> {{ al.text }}</div>
+                    <div>
+                      <button onClick="{{ al.go }}" style="background:none; border:none; padding:0; color:#B01E36; font-size:13px; font-weight:600; cursor:pointer;" style-hover="text-decoration:underline;">{{ al.action }} →</button>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="margin-top:36px; display:flex; align-items:baseline; gap:10px;">
+                <div style="font-size:11.5px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#9AA09B;">Waiting on you</div>
+                <div style="font-size:12px; color:#8E938F;">approve, tweak, or send back</div>
+              </div>
+              <div style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+                <sc-for list="{{ waiting }}" as="w" hint-placeholder-count="3">
+                  <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:16px 20px; display:flex; align-items:center; gap:18px;">
+                    <div style="flex:1; min-width:0;">
+                      <div style="display:flex; align-items:center; gap:10px;">
+                        <div style="font-size:14.5px; font-weight:600;">{{ w.title }}</div>
+                        <div style="font-size:11px; font-weight:600; color:#5C6468; background:#F0EEE8; border-radius:5px; padding:2px 7px;">{{ w.type }}</div>
+                      </div>
+                      <div style="margin-top:3px; font-size:13px; color:#5C6468;">{{ w.client }} · <span style="color:#5550C7;">✦ {{ w.oneliner }}</span></div>
+                    </div>
+                    <div style="font-size:12px; color:#8E938F; white-space:nowrap;">{{ w.chainMini }}</div>
+                    <div style="display:flex; gap:8px;">
+                      <button onClick="{{ w.review }}" style="background:#fff; border:1px solid #D9D6CF; color:#181B1E; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer;" style-hover="background:#F4F2EE;">Review</button>
+                      <button onClick="{{ w.approve }}" style="background:#181B1E; border:none; color:#fff; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer;" style-hover="background:#33383B;">Approve</button>
+                    </div>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ noneWaiting }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#E6F2EB; border:1px solid #CBE3D6; border-radius:13px; padding:18px 20px; font-size:13.5px; color:#1E5C41;">All caught up — every model in your book is approved and with the FM for release.</div>
+                </sc-if>
+              </div>
+
+              <div style="margin-top:36px; font-size:11.5px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#9AA09B;">Client book</div>
+              <div style="margin-top:12px; background:#fff; border:1px solid #E8E5DF; border-radius:13px; overflow:hidden;">
+                <div style="display:grid; grid-template-columns:2.1fr 0.9fr 0.8fr 0.9fr 1.6fr 0.9fr 0.7fr; gap:12px; padding:11px 20px; border-bottom:1px solid #EEEBE5; font-size:11px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; color:#9AA09B;">
+                  <div>Client</div><div>Carriers</div><div style="text-align:right;">Employees</div><div style="text-align:right;">Paid PMPM</div><div>Models</div><div>Renewal</div><div>Team</div>
+                </div>
+                <sc-for list="{{ book }}" as="c" hint-placeholder-count="6">
+                  <div onClick="{{ c.go }}" style="display:grid; grid-template-columns:2.1fr 0.9fr 0.8fr 0.9fr 1.6fr 0.9fr 0.7fr; gap:12px; padding:13px 20px; border-bottom:1px solid #F2F0EA; cursor:pointer; align-items:center;" style-hover="background:#FBFAF7;">
+                    <div>
+                      <div style="font-size:13.5px; font-weight:600;">{{ c.name }}</div>
+                      <sc-if value="{{ c.alert }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-size:11.5px; color:#9A6700; margin-top:1px;">▲ {{ c.alert }}</div>
+                      </sc-if>
+                    </div>
+                    <div style="display:flex; gap:4px;">
+                      <sc-for list="{{ c.monos }}" as="m" hint-placeholder-count="2">
+                        <div style="font-family:'Spline Sans Mono',monospace; font-size:9.5px; font-weight:600; color:#5C6468; border:1px solid #E2DFD8; border-radius:5px; padding:2px 5px; background:#FBFAF7;">{{ m }}</div>
+                      </sc-for>
+                    </div>
+                    <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:12.5px;">{{ c.ee }}</div>
+                    <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:12.5px;">{{ c.pmpm }}</div>
+                    <div style="font-size:12.5px; color:{{ c.modelColor }}; font-weight:500;">{{ c.modelsLabel }}</div>
+                    <div style="font-size:12.5px; color:#5C6468;">{{ c.renewal }}</div>
+                    <div style="display:flex;">
+                      <sc-for list="{{ c.team }}" as="t" hint-placeholder-count="2">
+                        <div title="{{ t.name }}" style="width:24px; height:24px; border-radius:99px; background:{{ t.bg }}; color:#fff; display:grid; place-items:center; font-size:9.5px; font-weight:600; border:2px solid #fff; margin-left:-5px;">{{ t.t }}</div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- ===== CLIENT DETAIL ===== -->
+          <sc-if value="{{ isClient }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="Client detail" style="max-width:1060px; margin:0 auto; padding:32px 32px 64px; animation:fadeUp 0.35s ease both;">
+              <div style="display:flex; align-items:flex-start; gap:16px;">
+                <div style="flex:1;">
+                  <div style="font-size:12.5px; color:#8E938F;"><span onClick="{{ goHome }}" style="cursor:pointer; color:#8E938F;" style-hover="color:#181B1E;">Client book</span> / {{ cv.name }}</div>
+                  <div style="margin-top:4px; font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:26px; letter-spacing:-0.02em;">{{ cv.name }}</div>
+                  <div style="margin-top:4px; font-size:13px; color:#5C6468;">{{ cv.meta }}</div>
+                </div>
+                <sc-if value="{{ cv.presence }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #E8E5DF; border-radius:99px; padding:6px 13px 6px 8px;">
+                    <div style="width:24px; height:24px; border-radius:99px; background:{{ cv.presenceBg }}; color:#fff; display:grid; place-items:center; font-size:9.5px; font-weight:600;">{{ cv.presenceInitials }}</div>
+                    <div style="font-size:12.5px; color:#5C6468;">{{ cv.presence }}</div>
+                    <div style="width:7px; height:7px; border-radius:99px; background:#1E7A4D;"></div>
+                  </div>
+                </sc-if>
+                <button onClick="{{ askAboutClient }}" style="display:flex; align-items:center; gap:7px; background:#EFEEFA; color:#5550C7; border:1px solid #D9D2EE; border-radius:9px; padding:9px 14px; font-size:13px; font-weight:600; cursor:pointer;" style-hover="background:#E6E4F8;">✦ Ask about this client</button>
+              </div>
+
+              <div style="margin-top:22px; display:flex; gap:2px; border-bottom:1px solid #E8E5DF;">
+                <sc-for list="{{ cv.tabs }}" as="tb" hint-placeholder-count="5">
+                  <div onClick="{{ tb.go }}" style="padding:9px 14px; font-size:13.5px; font-weight:{{ tb.weight }}; color:{{ tb.color }}; border-bottom:2px solid {{ tb.line }}; margin-bottom:-1px; cursor:pointer; white-space:nowrap;" style-hover="color:#181B1E;">{{ tb.label }}</div>
+                </sc-for>
+              </div>
+
+              <sc-if value="{{ cv.tabOverview }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top:24px; display:grid; grid-template-columns:repeat(4,1fr); gap:12px;">
+                <sc-for list="{{ cv.kpis }}" as="k" hint-placeholder-count="4">
+                  <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:16px 18px;">
+                    <div style="font-size:12px; color:#8E938F; font-weight:500;">{{ k.label }}</div>
+                    <div style="margin-top:6px; font-family:'Spline Sans Mono',monospace; font-size:22px; font-weight:600; letter-spacing:-0.01em;">{{ k.value }}</div>
+                    <div style="margin-top:4px; font-size:12px; color:#8E938F;">{{ k.sub }}</div>
+                    <div style="margin-top:6px; font-size:12px; font-weight:600; color:{{ k.deltaColor }};">{{ k.delta }}</div>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="margin-top:28px; display:grid; grid-template-columns:1.25fr 1fr; gap:12px; align-items:start;">
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                  <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:18px 20px;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <div style="font-size:13.5px; font-weight:600;">Copilot read</div>
+                      <div style="font-size:11px; color:#5550C7; background:#EFEEFA; border-radius:5px; padding:2px 7px; font-weight:600;">✦ updated 6:14 AM</div>
+                    </div>
+                    <div style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+                      <sc-for list="{{ cv.insights }}" as="ins" hint-placeholder-count="3">
+                        <div style="display:flex; gap:11px; padding:11px 13px; background:{{ ins.bg }}; border-radius:10px;">
+                          <div style="width:7px; height:7px; border-radius:99px; background:{{ ins.dot }}; margin-top:6px; flex-shrink:0;"></div>
+                          <div>
+                            <div style="font-size:13px; font-weight:600;">{{ ins.title }}</div>
+                            <div style="margin-top:2px; font-size:12.5px; color:#5C6468; line-height:1.55; text-wrap:pretty;">{{ ins.text }}</div>
+                          </div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+
+                  <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:18px 20px;">
+                    <div style="font-size:13.5px; font-weight:600;">Monthly experience</div>
+                    <div style="margin-top:12px;">
+                      <div style="display:grid; grid-template-columns:0.9fr 0.9fr 1fr 1fr 1fr 0.8fr; gap:8px; padding-bottom:8px; border-bottom:1px solid #EEEBE5; font-size:10.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#9AA09B;">
+                        <div>Month</div><div style="text-align:right;">EEs</div><div style="text-align:right;">Med PMPM</div><div style="text-align:right;">Rx PMPM</div><div style="text-align:right;">Total</div><div style="text-align:right;">Loss ratio</div>
+                      </div>
+                      <sc-for list="{{ cv.exp }}" as="r" hint-placeholder-count="6">
+                        <div style="display:grid; grid-template-columns:0.9fr 0.9fr 1fr 1fr 1fr 0.8fr; gap:8px; padding:8px 0; border-bottom:1px solid #F4F2EC; font-family:'Spline Sans Mono',monospace; font-size:12px;">
+                          <div style="font-family:'Instrument Sans',sans-serif; color:#5C6468;">{{ r.m }}</div>
+                          <div style="text-align:right;">{{ r.ee }}</div><div style="text-align:right;">{{ r.med }}</div><div style="text-align:right;">{{ r.rx }}</div><div style="text-align:right; font-weight:600;">{{ r.tot }}</div><div style="text-align:right;">{{ r.lr }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                  <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:18px 20px;">
+                    <div style="font-size:13.5px; font-weight:600;">Models &amp; sign-off</div>
+                    <div style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+                      <sc-for list="{{ cv.models }}" as="md" hint-placeholder-count="3">
+                        <div style="border:1px solid #EEEBE5; border-radius:10px; padding:12px 14px;">
+                          <div style="display:flex; align-items:center; gap:10px;">
+                            <div style="font-size:13px; font-weight:600; flex:1;">{{ md.name }}</div>
+                            <div style="font-size:11px; font-weight:600; color:{{ md.stColor }}; background:{{ md.stBg }}; border-radius:99px; padding:2px 9px;">{{ md.status }}</div>
+                          </div>
+                          <div style="margin-top:6px; font-size:12px; color:#8E938F;">{{ md.chain }}</div>
+                          <div style="margin-top:9px; display:flex; gap:14px;">
+                            <button onClick="{{ md.openTab }}" style="background:none; border:none; padding:0; color:#B01E36; font-size:12.5px; font-weight:600; cursor:pointer;" style-hover="text-decoration:underline;">View model →</button>
+                            <sc-if value="{{ md.canReview }}" hint-placeholder-val="{{ false }}">
+                              <button onClick="{{ md.go }}" style="background:none; border:none; padding:0; color:#9A6700; font-size:12.5px; font-weight:600; cursor:pointer;" style-hover="text-decoration:underline;">Approve in queue →</button>
+                            </sc-if>
+                          </div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+
+                  <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:18px 20px;">
+                    <div style="display:flex; align-items:center;">
+                      <div style="font-size:13.5px; font-weight:600; flex:1;">Data feeds</div>
+                      <div onClick="{{ goAgents }}" style="font-size:12px; color:#B01E36; font-weight:600; cursor:pointer;" style-hover="text-decoration:underline;">Manage agents →</div>
+                    </div>
+                    <div style="margin-top:12px; display:flex; flex-direction:column; gap:9px;">
+                      <sc-for list="{{ cv.feeds }}" as="f" hint-placeholder-count="2">
+                        <div style="display:flex; align-items:center; gap:11px; padding:10px 12px; border:1px solid #EEEBE5; border-radius:10px;">
+                          <div style="font-family:'Spline Sans Mono',monospace; font-size:10px; font-weight:600; color:#5C6468; border:1px solid #E2DFD8; border-radius:5px; padding:3px 6px; background:#FBFAF7;">{{ f.mono }}</div>
+                          <div style="flex:1; min-width:0;">
+                            <div style="font-size:12.5px; font-weight:600;">{{ f.kinds }}</div>
+                            <div style="font-size:11.5px; color:#8E938F;">{{ f.last }}</div>
+                          </div>
+                          <div style="font-size:11px; font-weight:600; color:{{ f.stColor }}; background:{{ f.stBg }}; border-radius:99px; padding:2px 9px;">{{ f.status }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </sc-if>
+
+              <!-- Monthly experience tab -->
+              <sc-if value="{{ cv.tabExp }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:20px; animation:fadeUp 0.3s ease both;">
+                  <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:15px 20px; display:flex; align-items:center; gap:14px;">
+                    <div style="flex:1;">
+                      <div style="font-size:14px; font-weight:600;">May 2026 reporting package</div>
+                      <div style="font-size:12.5px; color:#8E938F; margin-top:1px;">{{ cv.expStatusSub }}</div>
+                    </div>
+                    <div style="font-size:11.5px; font-weight:600; color:{{ cv.expStColor }}; background:{{ cv.expStBg }}; border-radius:99px; padding:3px 11px;">{{ cv.expStatus }}</div>
+                    <sc-if value="{{ cv.expCanReview }}" hint-placeholder-val="{{ false }}">
+                      <button onClick="{{ cv.expGoQueue }}" style="background:#181B1E; border:none; color:#fff; border-radius:8px; padding:8px 14px; font-size:12.5px; font-weight:600; cursor:pointer;" style-hover="background:#33383B;">Review &amp; approve →</button>
+                    </sc-if>
+                  </div>
+                  <div style="margin-top:12px; display:grid; grid-template-columns:1.35fr 1fr; gap:12px;">
+                    <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:18px 20px;">
+                      <div style="display:flex; align-items:baseline;">
+                        <div style="font-size:13.5px; font-weight:600; flex:1;">Loss ratio by month</div>
+                        <div style="font-size:11.5px; color:#8E938F;">pricing target {{ cv.expTarget }} · <span style="color:#B01E36;">■</span> over target</div>
+                      </div>
+                      <div style="margin-top:14px; display:flex; align-items:flex-end; gap:14px; height:148px;">
+                        <sc-for list="{{ cv.expBars }}" as="bar" hint-placeholder-count="6">
+                          <div style="flex:1; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px;">
+                            <div style="font-family:'Spline Sans Mono',monospace; font-size:10.5px; color:#5C6468;">{{ bar.v }}</div>
+                            <div style="width:100%; max-width:46px; height:{{ bar.h }}px; background:{{ bar.bg }}; border-radius:5px 5px 2px 2px;"></div>
+                            <div style="font-size:11px; color:#9AA09B;">{{ bar.m }}</div>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </div>
+                    <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:18px 20px;">
+                      <div style="font-size:13.5px; font-weight:600;">By plan · May 2026</div>
+                      <div style="margin-top:12px;">
+                        <div style="display:grid; grid-template-columns:1.3fr 0.7fr 1fr 0.8fr; gap:8px; padding-bottom:8px; border-bottom:1px solid #EEEBE5; font-size:10.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#9AA09B;">
+                          <div>Plan</div><div style="text-align:right;">EEs</div><div style="text-align:right;">Paid PMPM</div><div style="text-align:right;">Loss ratio</div>
+                        </div>
+                        <sc-for list="{{ cv.plans }}" as="pl" hint-placeholder-count="3">
+                          <div style="display:grid; grid-template-columns:1.3fr 0.7fr 1fr 0.8fr; gap:8px; padding:9px 0; border-bottom:1px solid #F4F2EC;">
+                            <div style="font-size:13px; font-weight:600;">{{ pl.name }}</div>
+                            <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:12px;">{{ pl.ee }}</div>
+                            <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:12px;">{{ pl.pmpm }}</div>
+                            <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:12px;">{{ pl.lr }}</div>
+                          </div>
+                        </sc-for>
+                        <div style="margin-top:12px; font-size:12px; color:#8E938F; line-height:1.55; text-wrap:pretty;"><span style="color:#5550C7; font-weight:600;">✦</span> Reconciled to carrier control totals to the penny. Plan mapping maintained by the data agents.</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px; background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:18px 20px;">
+                    <div style="font-size:13.5px; font-weight:600;">Monthly experience detail</div>
+                    <div style="margin-top:12px;">
+                      <div style="display:grid; grid-template-columns:0.9fr 0.8fr 1fr 1fr 1fr 1.1fr 0.8fr; gap:8px; padding-bottom:8px; border-bottom:1px solid #EEEBE5; font-size:10.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#9AA09B;">
+                        <div>Month</div><div style="text-align:right;">EEs</div><div style="text-align:right;">Med PMPM</div><div style="text-align:right;">Rx PMPM</div><div style="text-align:right;">Total paid</div><div style="text-align:right;">Premium PMPM</div><div style="text-align:right;">Loss ratio</div>
+                      </div>
+                      <sc-for list="{{ cv.expRows }}" as="er" hint-placeholder-count="6">
+                        <div style="display:grid; grid-template-columns:0.9fr 0.8fr 1fr 1fr 1fr 1.1fr 0.8fr; gap:8px; padding:8px 0; border-bottom:1px solid #F4F2EC; font-family:'Spline Sans Mono',monospace; font-size:12px;">
+                          <div style="font-family:'Instrument Sans',sans-serif; color:#5C6468;">{{ er.m }}</div>
+                          <div style="text-align:right;">{{ er.ee }}</div><div style="text-align:right;">{{ er.med }}</div><div style="text-align:right;">{{ er.rx }}</div><div style="text-align:right; font-weight:600;">{{ er.tot }}</div><div style="text-align:right;">{{ er.prem }}</div><div style="text-align:right;">{{ er.lr }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- IBNP tab -->
+              <sc-if value="{{ cv.tabIBNP }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:20px; animation:fadeUp 0.3s ease both;">
+                  <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px;">
+                    <sc-for list="{{ cv.ibnpCards }}" as="ic" hint-placeholder-count="4">
+                      <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:16px 18px;">
+                        <div style="font-size:12px; color:#8E938F; font-weight:500;">{{ ic.label }}</div>
+                        <div style="margin-top:6px; font-family:'Spline Sans Mono',monospace; font-size:21px; font-weight:600;">{{ ic.v }}</div>
+                        <div style="margin-top:4px; font-size:11.5px; color:#8E938F;">{{ ic.sub }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="margin-top:12px; background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:18px 20px;">
+                    <div style="display:flex; align-items:baseline;">
+                      <div style="font-size:13.5px; font-weight:600; flex:1;">Paid claims development · cumulative paid ($000s)</div>
+                      <div style="font-size:11.5px; color:#8E938F;"><span style="display:inline-block; width:9px; height:9px; background:#FCF6E9; border:1px solid #EAD9AE; border-radius:2px;"></span> paid to date</div>
+                    </div>
+                    <div style="margin-top:12px;">
+                      <div style="display:grid; grid-template-columns:0.9fr repeat(6, 1fr) 1.05fr; gap:6px; padding-bottom:8px; border-bottom:1px solid #EEEBE5; font-size:10.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#9AA09B;">
+                        <div>Incurred</div><div style="text-align:right;">Lag 0</div><div style="text-align:right;">Lag 1</div><div style="text-align:right;">Lag 2</div><div style="text-align:right;">Lag 3</div><div style="text-align:right;">Lag 4</div><div style="text-align:right;">Lag 5</div><div style="text-align:right;">Est. ultimate</div>
+                      </div>
+                      <sc-for list="{{ cv.triRows }}" as="trw" hint-placeholder-count="6">
+                        <div style="display:grid; grid-template-columns:0.9fr repeat(6, 1fr) 1.05fr; gap:6px; padding:7px 0; border-bottom:1px solid #F4F2EC; align-items:center;">
+                          <div style="font-size:12px; color:#5C6468;">{{ trw.m }}</div>
+                          <sc-for list="{{ trw.cells }}" as="cel" hint-placeholder-count="6">
+                            <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:11.5px; color:{{ cel.c }}; font-weight:{{ cel.w }}; background:{{ cel.bg }}; border-radius:4px; padding:2px 4px;">{{ cel.v }}</div>
+                          </sc-for>
+                          <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:11.5px; color:#181B1E; padding-right:4px;">{{ trw.ult }}</div>
+                        </div>
+                      </sc-for>
+                      <div style="display:grid; grid-template-columns:0.9fr repeat(6, 1fr) 1.05fr; gap:6px; padding:9px 0 2px; align-items:center;">
+                        <div style="font-size:11px; font-weight:600; color:#9AA09B;">% complete</div>
+                        <sc-for list="{{ cv.triFactors }}" as="tf" hint-placeholder-count="6">
+                          <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:11.5px; color:#5550C7; font-weight:600; padding-right:4px;">{{ tf }}</div>
+                        </sc-for>
+                        <div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px; display:flex; gap:10px; padding:14px 16px; background:#F7F6FC; border:1px solid #E6E3F5; border-radius:11px;">
+                    <div style="color:#5550C7; font-weight:600;">✦</div>
+                    <div style="font-size:13px; color:#3B4046; line-height:1.6; flex:1; text-wrap:pretty;">{{ cv.ibnpNote }}</div>
+                    <sc-if value="{{ cv.ibnpCanReview }}" hint-placeholder-val="{{ false }}">
+                      <button onClick="{{ cv.ibnpGoQueue }}" style="align-self:center; background:#181B1E; border:none; color:#fff; border-radius:8px; padding:8px 14px; font-size:12.5px; font-weight:600; cursor:pointer; white-space:nowrap;" style-hover="background:#33383B;">Review &amp; approve →</button>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- Underwriting tab -->
+              <sc-if value="{{ cv.tabUW }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:20px; display:grid; grid-template-columns:1fr 1.35fr; gap:12px; align-items:start; animation:fadeUp 0.3s ease both;">
+                  <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div style="background:#181B1E; color:#FAF9F7; border-radius:13px; padding:20px 22px;">
+                      <div style="display:flex; align-items:center; gap:10px;">
+                        <div style="font-size:12.5px; color:#B9BDB9; flex:1;">{{ cv.uwTitle }}</div>
+                        <div style="font-size:11px; font-weight:600; color:{{ cv.uwStColor }}; background:#FAF9F7; border-radius:99px; padding:2px 9px; white-space:nowrap;">{{ cv.uwStatusLabel }}</div>
+                      </div>
+                      <div style="margin-top:14px; font-family:'Spline Sans Mono',monospace; font-size:40px; font-weight:600; letter-spacing:-0.02em;">{{ cv.uwAction }}</div>
+                      <div style="margin-top:4px; font-size:13px; color:#B9BDB9;">recommended renewal action · {{ cv.uwAsk }}</div>
+                      <sc-if value="{{ cv.uwCanReview }}" hint-placeholder-val="{{ false }}">
+                        <button onClick="{{ cv.uwGoQueue }}" style="margin-top:16px; background:#B01E36; border:none; color:#fff; border-radius:8px; padding:9px 16px; font-size:13px; font-weight:600; cursor:pointer;" style-hover="background:#931A2E;">Review &amp; approve →</button>
+                      </sc-if>
+                    </div>
+                    <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:18px 20px;">
+                      <div style="font-size:13.5px; font-weight:600;">Assumptions</div>
+                      <div style="margin-top:10px; display:flex; flex-direction:column;">
+                        <sc-for list="{{ cv.uwAssump }}" as="ua" hint-placeholder-count="4">
+                          <div style="display:flex; align-items:baseline; gap:10px; padding:9px 0; border-bottom:1px solid #F4F2EC;">
+                            <div style="font-size:13px; font-weight:500; flex:1;">{{ ua.label }}</div>
+                            <div style="font-family:'Spline Sans Mono',monospace; font-size:13px; font-weight:600;">{{ ua.v }}</div>
+                            <div style="font-size:11px; color:#5550C7; background:#EFEEFA; border-radius:5px; padding:2px 7px; white-space:nowrap;">{{ ua.src }}</div>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:18px 20px;">
+                    <div style="font-size:13.5px; font-weight:600;">Rate development · PMPM</div>
+                    <div style="margin-top:10px; display:flex; flex-direction:column;">
+                      <sc-for list="{{ cv.rateDev }}" as="rd" hint-placeholder-count="9">
+                        <div style="display:flex; align-items:baseline; gap:12px; padding:9px 12px; border-bottom:1px solid #F4F2EC; background:{{ rd.bg }}; border-radius:7px;">
+                          <div style="font-size:13px; font-weight:{{ rd.weight }}; flex:1;">{{ rd.label }}</div>
+                          <div style="font-size:11.5px; color:#8E938F;">{{ rd.note }}</div>
+                          <div style="font-family:'Spline Sans Mono',monospace; font-size:12.5px; font-weight:{{ rd.weight }}; min-width:86px; text-align:right;">{{ rd.v }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- Contributions tab -->
+              <sc-if value="{{ cv.tabContrib }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:20px; animation:fadeUp 0.3s ease both;">
+                  <div style="background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:15px 20px; display:flex; align-items:center; gap:14px;">
+                    <div style="flex:1;">
+                      <div style="font-size:14px; font-weight:600;">Contribution strategy</div>
+                      <div style="font-size:12.5px; color:#8E938F; margin-top:1px;">{{ cv.contribMeta }}</div>
+                    </div>
+                    <button onClick="{{ cv.askCopilot }}" style="display:flex; align-items:center; gap:7px; background:#EFEEFA; color:#5550C7; border:1px solid #D9D2EE; border-radius:9px; padding:8px 14px; font-size:12.5px; font-weight:600; cursor:pointer;" style-hover="background:#E6E4F8;">✦ Model alternatives</button>
+                  </div>
+                  <div style="margin-top:12px; background:#fff; border:1px solid #E8E5DF; border-radius:13px; padding:18px 20px;">
+                    <div style="font-size:13.5px; font-weight:600;">Monthly rates by tier · proposed at {{ cv.uwAction }}</div>
+                    <div style="margin-top:12px;">
+                      <div style="display:grid; grid-template-columns:1.5fr 0.6fr 0.9fr 0.9fr 0.9fr 1fr 0.8fr; gap:8px; padding-bottom:8px; border-bottom:1px solid #EEEBE5; font-size:10.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#9AA09B;">
+                        <div>Tier</div><div style="text-align:right;">EEs</div><div style="text-align:right;">Total rate</div><div style="text-align:right;">Employer</div><div style="text-align:right;">EE today</div><div style="text-align:right;">EE proposed</div><div style="text-align:right;">Δ / month</div>
+                      </div>
+                      <sc-for list="{{ cv.tiers }}" as="ti" hint-placeholder-count="4">
+                        <div style="display:grid; grid-template-columns:1.5fr 0.6fr 0.9fr 0.9fr 0.9fr 1fr 0.8fr; gap:8px; padding:10px 0; border-bottom:1px solid #F4F2EC; align-items:baseline;">
+                          <div style="font-size:13px; font-weight:600;">{{ ti.tier }}</div>
+                          <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:12px;">{{ ti.ee }}</div>
+                          <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:12px;">{{ ti.rate }}</div>
+                          <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:12px;">{{ ti.er }}</div>
+                          <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:12px;">{{ ti.now }}</div>
+                          <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:12px; font-weight:600;">{{ ti.prop }}</div>
+                          <div style="text-align:right; font-family:'Spline Sans Mono',monospace; font-size:12px; color:#B01E36;">{{ ti.d }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <div style="margin-top:12px; font-size:12.5px; color:#8E938F; line-height:1.6; text-wrap:pretty;">{{ cv.contribNote }}</div>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <!-- ===== REVIEW QUEUE ===== -->
+          <sc-if value="{{ isQueue }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="Review queue" style="max-width:880px; margin:0 auto; padding:32px 32px 64px; animation:fadeUp 0.35s ease both;">
+              <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:24px; letter-spacing:-0.02em;">Review queue</div>
+              <div style="margin-top:5px; color:#5C6468; font-size:13.5px;">Copilot drafts and rolls models forward; nothing reaches a client without your sign-off.</div>
+              <div style="margin-top:24px; display:flex; flex-direction:column; gap:12px;">
+                <sc-for list="{{ queue }}" as="q" hint-placeholder-count="4">
+                  <div style="background:#fff; border:1px solid #E8E5DF; border-radius:14px; overflow:hidden;">
+                    <div onClick="{{ q.toggle }}" style="display:flex; align-items:center; gap:14px; padding:16px 20px; cursor:pointer;" style-hover="background:#FBFAF7;">
+                      <div style="flex:1; min-width:0;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                          <div style="font-size:14.5px; font-weight:600;">{{ q.title }}</div>
+                          <div style="font-size:11px; font-weight:600; color:#5C6468; background:#F0EEE8; border-radius:5px; padding:2px 7px;">{{ q.type }}</div>
+                        </div>
+                        <div style="margin-top:2px; font-size:12.5px; color:#8E938F;">{{ q.client }}</div>
+                      </div>
+                      <div style="font-size:11.5px; font-weight:600; color:{{ q.stColor }}; background:{{ q.stBg }}; border-radius:99px; padding:3px 11px; white-space:nowrap;">{{ q.statusLabel }}</div>
+                      <div style="color:#9AA09B; font-size:12px; transform:rotate({{ q.chev }}deg);">▾</div>
+                    </div>
+                    <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+                      <div style="border-top:1px solid #EEEBE5; padding:18px 20px 20px; animation:fadeUp 0.25s ease both;">
+                        <div style="display:flex; gap:10px; padding:13px 15px; background:#F7F6FC; border:1px solid #E6E3F5; border-radius:10px;">
+                          <div style="color:#5550C7; font-weight:600;">✦</div>
+                          <div style="font-size:13px; color:#3B4046; line-height:1.6; text-wrap:pretty;">{{ q.summary }}</div>
+                        </div>
+                        <div style="margin-top:16px; display:grid; grid-template-columns:1.3fr 1fr; gap:18px; align-items:start;">
+                          <div>
+                            <div style="font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#9AA09B;">What changed</div>
+                            <div style="margin-top:9px; display:flex; flex-direction:column;">
+                              <sc-for list="{{ q.diffs }}" as="d" hint-placeholder-count="4">
+                                <div style="display:flex; align-items:baseline; gap:10px; padding:8px 0; border-bottom:1px solid #F2F0EA;">
+                                  <div style="font-size:13px; font-weight:500; flex:1;">{{ d.label }}</div>
+                                  <div style="font-family:'Spline Sans Mono',monospace; font-size:12.5px; color:#9AA09B;">{{ d.from }}</div>
+                                  <div style="color:#C8C4BB; font-size:11px;">→</div>
+                                  <div style="font-family:'Spline Sans Mono',monospace; font-size:12.5px; font-weight:600;">{{ d.to }}</div>
+                                  <div style="font-size:11.5px; color:#8E938F; width:150px;">{{ d.note }}</div>
+                                </div>
+                              </sc-for>
+                            </div>
+                          </div>
+                          <div>
+                            <div style="font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#9AA09B;">Sign-off chain</div>
+                            <div style="margin-top:9px; display:flex; flex-direction:column; gap:0px;">
+                              <sc-for list="{{ q.chain }}" as="s" hint-placeholder-count="4">
+                                <div style="display:flex; gap:11px;">
+                                  <div style="display:flex; flex-direction:column; align-items:center;">
+                                    <div style="width:18px; height:18px; border-radius:99px; display:grid; place-items:center; font-size:10px; font-weight:700; background:{{ s.cBg }}; color:{{ s.cColor }}; border:1.5px solid {{ s.cBorder }};">{{ s.mark }}</div>
+                                    <sc-if value="{{ s.line }}" hint-placeholder-val="{{ true }}"><div style="width:1.5px; flex:1; min-height:14px; background:#E8E5DF;"></div></sc-if>
+                                  </div>
+                                  <div style="padding-bottom:12px;">
+                                    <div style="font-size:13px; font-weight:{{ s.weight }}; color:{{ s.nColor }};">{{ s.n }}</div>
+                                    <div style="font-size:11.5px; color:#9AA09B;">{{ s.d }}</div>
+                                  </div>
+                                </div>
+                              </sc-for>
+                            </div>
+                          </div>
+                        </div>
+                        <sc-if value="{{ q.canApprove }}" hint-placeholder-val="{{ false }}">
+                          <div style="margin-top:14px; display:flex; gap:9px; border-top:1px solid #EEEBE5; padding-top:16px;">
+                            <button onClick="{{ q.approveIt }}" style="background:#181B1E; border:none; color:#fff; border-radius:9px; padding:10px 18px; font-size:13.5px; font-weight:600; cursor:pointer;" style-hover="background:#33383B;">Approve</button>
+                            <sc-if value="{{ q.canTweak }}" hint-placeholder-val="{{ false }}">
+                              <button onClick="{{ q.tweakIt }}" style="background:#fff; border:1px solid #D9D6CF; color:#181B1E; border-radius:9px; padding:10px 18px; font-size:13.5px; font-weight:600; cursor:pointer;" style-hover="background:#F4F2EE;">Tweak assumptions</button>
+                            </sc-if>
+                            <button onClick="{{ q.sendBack }}" style="background:#fff; border:1px solid #D9D6CF; color:#5C6468; border-radius:9px; padding:10px 18px; font-size:13.5px; font-weight:600; cursor:pointer;" style-hover="background:#F4F2EE;">Request changes</button>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- ===== AGENTS ===== -->
+          <sc-if value="{{ isAgents }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="Data agents" style="max-width:1060px; margin:0 auto; padding:32px 32px 64px; animation:fadeUp 0.35s ease both;">
+              <div style="display:flex; align-items:flex-end; gap:16px;">
+                <div style="flex:1;">
+                  <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:24px; letter-spacing:-0.02em;">Data agents</div>
+                  <div style="margin-top:5px; color:#5C6468; font-size:13.5px;">Each agent signs into a carrier portal on schedule, pulls enrollment, claims, and HCC files, and ingests them — no manual downloads.</div>
+                </div>
+                <button onClick="{{ openWizard }}" style="background:#B01E36; border:none; color:#fff; border-radius:9px; padding:10px 18px; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap;" style-hover="background:#931A2E;">+ New agent</button>
+              </div>
+              <div style="margin-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <sc-for list="{{ agents }}" as="ag" hint-placeholder-count="6">
+                  <div style="background:#fff; border:1px solid {{ ag.border }}; border-radius:13px; padding:18px 20px;">
+                    <div style="display:flex; align-items:center; gap:11px;">
+                      <div style="font-family:'Spline Sans Mono',monospace; font-size:11px; font-weight:600; color:#5C6468; border:1px solid #E2DFD8; border-radius:6px; padding:5px 8px; background:#FBFAF7;">{{ ag.mono }}</div>
+                      <div style="flex:1;">
+                        <div style="font-size:14px; font-weight:600;">{{ ag.carrier }} portal agent</div>
+                        <div style="font-size:12px; color:#8E938F;">{{ ag.pulls }}</div>
+                      </div>
+                      <div style="font-size:11px; font-weight:600; color:{{ ag.stColor }}; background:{{ ag.stBg }}; border-radius:99px; padding:3px 10px;">{{ ag.statusLabel }}</div>
+                    </div>
+                    <div style="margin-top:13px; display:flex; flex-direction:column; gap:5px; font-size:12.5px; color:#5C6468;">
+                      <div style="display:flex; gap:8px;"><div style="width:74px; color:#9AA09B;">Clients</div><div style="color:#33383B;">{{ ag.clients }}</div></div>
+                      <div style="display:flex; gap:8px;"><div style="width:74px; color:#9AA09B;">Schedule</div><div style="color:#33383B;">{{ ag.sched }}</div></div>
+                      <div style="display:flex; gap:8px;"><div style="width:74px; color:#9AA09B;">Last run</div><div style="color:{{ ag.lastColor }};">{{ ag.last }}</div></div>
+                    </div>
+                    <sc-if value="{{ ag.failed }}" hint-placeholder-val="{{ false }}">
+                      <button onClick="{{ ag.fix }}" style="margin-top:12px; background:#FBEDEA; border:1px solid #F0D4CE; color:#B01E36; border-radius:8px; padding:8px 14px; font-size:12.5px; font-weight:600; cursor:pointer;" style-hover="background:#F7E2DD;">Update credentials &amp; retry</button>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- ===== VAULT ===== -->
+          <sc-if value="{{ isVault }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="Deliverables vault" style="max-width:1060px; margin:0 auto; padding:32px 32px 64px; animation:fadeUp 0.35s ease both;">
+              <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:24px; letter-spacing:-0.02em;">Deliverables vault</div>
+              <div style="margin-top:5px; color:#5C6468; font-size:13.5px;">Every released deliverable is archived exactly as it was sent to the client — checksum-stamped, with the full sign-off trail.</div>
+              <div style="margin-top:24px; background:#fff; border:1px solid #E8E5DF; border-radius:13px; overflow:hidden;">
+                <div style="display:grid; grid-template-columns:2.6fr 1fr 1fr 0.9fr 0.7fr 0.8fr; gap:12px; padding:11px 20px; border-bottom:1px solid #EEEBE5; font-size:11px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; color:#9AA09B;">
+                  <div>Deliverable</div><div>Type</div><div>Delivered by</div><div>Date</div><div>Version</div><div></div>
+                </div>
+                <sc-for list="{{ vault }}" as="v" hint-placeholder-count="5">
+                  <div style="display:grid; grid-template-columns:2.6fr 1fr 1fr 0.9fr 0.7fr 0.8fr; gap:12px; padding:14px 20px; border-bottom:1px solid #F2F0EA; align-items:center;" style-hover="background:#FBFAF7;">
+                    <div style="display:flex; align-items:center; gap:11px; min-width:0;">
+                      <div style="width:32px; height:32px; border-radius:8px; background:#F0EEE8; display:grid; place-items:center; font-size:9px; font-weight:700; color:#5C6468; flex-shrink:0;">{{ v.ext }}</div>
+                      <div style="min-width:0;">
+                        <div style="font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ v.file }}</div>
+                        <div style="font-size:11.5px; color:#8E938F;">{{ v.client }} · archived as delivered</div>
+                      </div>
+                    </div>
+                    <div><div style="display:inline-block; font-size:11px; font-weight:600; color:#5C6468; background:#F0EEE8; border-radius:5px; padding:2px 8px;">{{ v.tag }}</div></div>
+                    <div style="font-size:12.5px; color:#5C6468;">{{ v.by }}</div>
+                    <div style="font-size:12.5px; color:#5C6468;">{{ v.date }}</div>
+                    <div style="font-family:'Spline Sans Mono',monospace; font-size:11.5px; color:#1E7A4D;">{{ v.ver }}</div>
+                    <div style="text-align:right;"><button onClick="{{ v.openIt }}" style="background:#fff; border:1px solid #D9D6CF; color:#181B1E; border-radius:7px; padding:6px 12px; font-size:12px; font-weight:600; cursor:pointer;" style-hover="background:#F4F2EE;">Open</button></div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+        </div>
+      </div>
+
+      <!-- ===== COPILOT PANEL ===== -->
+      <sc-if value="{{ copilotPanelOpen }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Copilot panel" style="width:392px; flex-shrink:0; border-left:1px solid #E8E5DF; background:#fff; display:flex; flex-direction:column; animation:slideIn 0.3s ease both;">
+          <div style="height:60px; flex-shrink:0; border-bottom:1px solid #EEEBE5; display:flex; align-items:center; gap:10px; padding:0 18px;">
+            <div style="width:26px; height:26px; border-radius:8px; background:#EFEEFA; color:#5550C7; display:grid; place-items:center; font-size:13px;">✦</div>
+            <div style="flex:1;">
+              <div style="font-size:13.5px; font-weight:600;">Copilot</div>
+              <div style="font-size:11px; color:#8E938F;">{{ copilotContext }}</div>
+            </div>
+            <button onClick="{{ expandCopilot }}" title="Open workspace" style="background:none; border:1px solid #E2DFD8; border-radius:7px; width:28px; height:28px; cursor:pointer; color:#5C6468; font-size:12px;" style-hover="background:#F4F2EE;">⤢</button>
+            <button onClick="{{ toggleCopilot }}" title="Close" style="background:none; border:1px solid #E2DFD8; border-radius:7px; width:28px; height:28px; cursor:pointer; color:#5C6468; font-size:12px;" style-hover="background:#F4F2EE;">✕</button>
+          </div>
+          <div style="flex:1; overflow:auto; padding:18px; display:flex; flex-direction:column; gap:12px;">
+            <sc-for list="{{ chat }}" as="msg" hint-placeholder-count="2">
+              <div style="display:flex; flex-direction:column; align-items:{{ msg.align }};">
+                <div style="max-width:86%; padding:11px 14px; border-radius:13px; font-size:13px; line-height:1.6; background:{{ msg.bg }}; color:{{ msg.color }}; border:1px solid {{ msg.border }}; text-wrap:pretty; animation:popIn 0.25s ease both;">{{ msg.text }}<sc-if value="{{ msg.artifact }}" hint-placeholder-val="{{ false }}">
+                    <div onClick="{{ expandCopilot }}" style="margin-top:10px; border:1px solid #D9D2EE; background:#fff; border-radius:9px; padding:10px 12px; cursor:pointer; display:flex; align-items:center; gap:10px;" style-hover="background:#F7F6FC;">
+                      <div style="width:28px; height:28px; border-radius:7px; background:#EFEEFA; color:#5550C7; display:grid; place-items:center; font-size:9px; font-weight:700;">XLS</div>
+                      <div style="flex:1;"><div style="font-size:12.5px; font-weight:600; color:#181B1E;">Rx trend sensitivity — 9/1 renewal</div><div style="font-size:11px; color:#8E938F;">Open in workspace →</div></div>
+                    </div>
+                  </sc-if></div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex; gap:4px; padding:12px 14px; background:#F7F6FC; border:1px solid #E6E3F5; border-radius:13px; width:fit-content;">
+                <div style="width:6px; height:6px; border-radius:99px; background:#5550C7; animation:dotPulse 1.1s infinite;"></div>
+                <div style="width:6px; height:6px; border-radius:99px; background:#5550C7; animation:dotPulse 1.1s 0.18s infinite;"></div>
+                <div style="width:6px; height:6px; border-radius:99px; background:#5550C7; animation:dotPulse 1.1s 0.36s infinite;"></div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="flex-shrink:0; padding:0 18px 10px; display:flex; flex-wrap:wrap; gap:7px;">
+            <sc-for list="{{ chips }}" as="ch" hint-placeholder-count="3">
+              <button onClick="{{ ch.ask }}" style="background:#FBFAF7; border:1px solid #E2DFD8; color:#454B4E; border-radius:99px; padding:6px 12px; font-size:12px; font-weight:500; cursor:pointer;" style-hover="border-color:#5550C7; color:#5550C7;">{{ ch.q }}</button>
+            </sc-for>
+          </div>
+          <div style="flex-shrink:0; padding:0 18px 18px;">
+            <input onKeyDown="{{ chatKey }}" placeholder="Ask about this client, or have me model a scenario…" style="width:100%; padding:12px 14px; border:1px solid #D9D6CF; border-radius:11px; font-size:13px; background:#FBFAF7; color:#181B1E;">
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+  </sc-if>
+
+  <!-- ===== COPILOT WORKSPACE OVERLAY ===== -->
+  <sc-if value="{{ copilotExpanded }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Copilot workspace" style="position:fixed; inset:0; background:#FAF9F7; z-index:60; display:flex; flex-direction:column; animation:fadeUp 0.3s ease both;">
+      <div style="height:60px; flex-shrink:0; border-bottom:1px solid #E8E5DF; display:flex; align-items:center; gap:12px; padding:0 22px; background:#fff;">
+        <div style="width:26px; height:26px; border-radius:8px; background:#EFEEFA; color:#5550C7; display:grid; place-items:center; font-size:13px;">✦</div>
+        <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:15.5px; flex:1;">Copilot workspace · {{ copilotContext }}</div>
+        <button onClick="{{ collapseCopilot }}" style="background:#fff; border:1px solid #D9D6CF; color:#181B1E; border-radius:8px; padding:8px 15px; font-size:13px; font-weight:600; cursor:pointer;" style-hover="background:#F4F2EE;">Back to panel</button>
+      </div>
+      <div style="flex:1; min-height:0; display:flex;">
+        <div style="width:400px; flex-shrink:0; border-right:1px solid #E8E5DF; background:#fff; display:flex; flex-direction:column;">
+          <div style="flex:1; overflow:auto; padding:18px; display:flex; flex-direction:column; gap:12px;">
+            <sc-for list="{{ chat }}" as="msg2" hint-placeholder-count="2">
+              <div style="display:flex; flex-direction:column; align-items:{{ msg2.align }};">
+                <div style="max-width:88%; padding:11px 14px; border-radius:13px; font-size:13px; line-height:1.6; background:{{ msg2.bg }}; color:{{ msg2.color }}; border:1px solid {{ msg2.border }}; text-wrap:pretty;">{{ msg2.text }}</div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex; gap:4px; padding:12px 14px; background:#F7F6FC; border:1px solid #E6E3F5; border-radius:13px; width:fit-content;">
+                <div style="width:6px; height:6px; border-radius:99px; background:#5550C7; animation:dotPulse 1.1s infinite;"></div>
+                <div style="width:6px; height:6px; border-radius:99px; background:#5550C7; animation:dotPulse 1.1s 0.18s infinite;"></div>
+                <div style="width:6px; height:6px; border-radius:99px; background:#5550C7; animation:dotPulse 1.1s 0.36s infinite;"></div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="flex-shrink:0; padding:0 18px 10px; display:flex; flex-wrap:wrap; gap:7px;">
+            <sc-for list="{{ chips }}" as="ch2" hint-placeholder-count="3">
+              <button onClick="{{ ch2.ask }}" style="background:#FBFAF7; border:1px solid #E2DFD8; color:#454B4E; border-radius:99px; padding:6px 12px; font-size:12px; font-weight:500; cursor:pointer;" style-hover="border-color:#5550C7; color:#5550C7;">{{ ch2.q }}</button>
+            </sc-for>
+          </div>
+          <div style="flex-shrink:0; padding:0 18px 18px;">
+            <input onKeyDown="{{ chatKey }}" placeholder="Ask a follow-up…" style="width:100%; padding:12px 14px; border:1px solid #D9D6CF; border-radius:11px; font-size:13px; background:#FBFAF7; color:#181B1E;">
+          </div>
+        </div>
+        <div style="flex:1; min-width:0; overflow:auto; padding:28px 32px;">
+          <sc-if value="{{ artifactReady }}" hint-placeholder-val="{{ true }}">
+            <div style="max-width:760px;">
+              <div style="display:flex; align-items:flex-start; gap:14px;">
+                <div style="flex:1;">
+                  <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:20px; letter-spacing:-0.02em;">Rx trend sensitivity — 9/1 renewal</div>
+                  <div style="margin-top:4px; font-size:13px; color:#5C6468;">Cascade County Schools · built by Copilot, Jun 12 · scenario: Rx trend 10.5%</div>
+                </div>
+                <button onClick="{{ saveAnalysis }}" style="background:{{ saveBtnBg }}; border:none; color:{{ saveBtnColor }}; border-radius:9px; padding:9px 16px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap;" style-hover="opacity:0.92;">{{ saveBtnLabel }}</button>
+              </div>
+              <div style="margin-top:18px; background:#fff; border:1px solid #E8E5DF; border-radius:13px; overflow:hidden;">
+                <div style="display:grid; grid-template-columns:1.6fr 1fr 1fr 0.9fr; border-bottom:1px solid #E8E5DF; background:#FBFAF7; font-size:11px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; color:#9AA09B;">
+                  <div style="padding:10px 18px;">Assumption</div><div style="padding:10px 18px; text-align:right; border-left:1px solid #F2F0EA;">Current draft</div><div style="padding:10px 18px; text-align:right; border-left:1px solid #F2F0EA; color:#5550C7;">Scenario</div><div style="padding:10px 18px; text-align:right; border-left:1px solid #F2F0EA;">Δ</div>
+                </div>
+                <sc-for list="{{ artifactRows }}" as="ar" hint-placeholder-count="7">
+                  <div style="display:grid; grid-template-columns:1.6fr 1fr 1fr 0.9fr; border-bottom:1px solid #F2F0EA; background:{{ ar.bg }};">
+                    <div style="padding:11px 18px; font-size:13px; font-weight:{{ ar.weight }};">{{ ar.label }}</div>
+                    <div style="padding:11px 18px; text-align:right; border-left:1px solid #F2F0EA; font-family:'Spline Sans Mono',monospace; font-size:12.5px;">{{ ar.cur }}</div>
+                    <div style="padding:11px 18px; text-align:right; border-left:1px solid #F2F0EA; font-family:'Spline Sans Mono',monospace; font-size:12.5px; font-weight:600; color:#5550C7;">{{ ar.scn }}</div>
+                    <div style="padding:11px 18px; text-align:right; border-left:1px solid #F2F0EA; font-family:'Spline Sans Mono',monospace; font-size:12.5px; color:{{ ar.dColor }};">{{ ar.d }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="margin-top:10px; font-size:12.5px; color:#8E938F; line-height:1.6; text-wrap:pretty;">✦ Read: at 10.5% Rx trend the recommended action moves to <span style="font-family:'Spline Sans Mono',monospace; color:#181B1E; font-weight:600;">+6.1%</span> — still under the carrier's +7.0% ask. The draft's 9.2% remains my best estimate given the new ESI contract terms.</div>
+            </div>
+          </sc-if>
+          <div style="max-width:760px; margin-top:34px;">
+            <div style="font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#9AA09B;">Saved analyses</div>
+            <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+              <sc-for list="{{ savedAnalyses }}" as="sa" hint-placeholder-count="2">
+                <div style="display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #E8E5DF; border-radius:11px; padding:12px 16px; cursor:pointer;" style-hover="background:#FBFAF7;">
+                  <div style="width:30px; height:30px; border-radius:7px; background:#EFEEFA; color:#5550C7; display:grid; place-items:center; font-size:9px; font-weight:700;">XLS</div>
+                  <div style="flex:1;"><div style="font-size:13px; font-weight:600;">{{ sa.title }}</div><div style="font-size:11.5px; color:#8E938F;">{{ sa.meta }}</div></div>
+                  <div style="color:#9AA09B; font-size:12px;">→</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== TWEAK MODAL ===== -->
+  <sc-if value="{{ tweakOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; inset:0; background:rgba(24,27,30,0.4); z-index:80; display:grid; place-items:center;" onClick="{{ closeTweak }}">
+      <div onClick="{{ stop }}" style="width:480px; background:#fff; border-radius:16px; padding:26px 28px; animation:popIn 0.25s ease both; box-shadow:0 24px 64px rgba(24,27,30,0.18);">
+        <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:18px; letter-spacing:-0.01em;">Tweak assumptions</div>
+        <div style="margin-top:4px; font-size:13px; color:#5C6468;">Cascade County Schools · 9/1 Renewal Underwriting</div>
+        <div style="margin-top:24px; display:flex; flex-direction:column; gap:20px;">
+          <div>
+            <div style="display:flex; align-items:baseline;"><div style="font-size:13px; font-weight:600; flex:1;">Medical trend</div><div style="font-family:'Spline Sans Mono',monospace; font-size:14px; font-weight:600;">{{ tweakMedLabel }}</div></div>
+            <input type="range" min="5" max="10" step="0.1" value="{{ tweakMed }}" onChange="{{ onTweakMed }}" style="width:100%; margin-top:8px; accent-color:#B01E36;">
+            <div style="font-size:11.5px; color:#9AA09B;">Copilot fit: 7.1% · carrier book: 7.8%</div>
+          </div>
+          <div>
+            <div style="display:flex; align-items:baseline;"><div style="font-size:13px; font-weight:600; flex:1;">Rx trend</div><div style="font-family:'Spline Sans Mono',monospace; font-size:14px; font-weight:600;">{{ tweakRxLabel }}</div></div>
+            <input type="range" min="6" max="13" step="0.1" value="{{ tweakRx }}" onChange="{{ onTweakRx }}" style="width:100%; margin-top:8px; accent-color:#B01E36;">
+            <div style="font-size:11.5px; color:#9AA09B;">Copilot fit: 9.2% under new ESI terms</div>
+          </div>
+        </div>
+        <div style="margin-top:22px; background:#FBFAF7; border:1px solid #EEEBE5; border-radius:11px; padding:14px 16px; display:flex; align-items:center;">
+          <div style="font-size:13px; color:#5C6468; flex:1;">Recommended renewal action</div>
+          <div style="font-family:'Spline Sans Mono',monospace; font-size:20px; font-weight:600;">{{ tweakAction }}</div>
+        </div>
+        <div style="margin-top:20px; display:flex; gap:9px; justify-content:flex-end;">
+          <button onClick="{{ closeTweak }}" style="background:#fff; border:1px solid #D9D6CF; color:#5C6468; border-radius:9px; padding:10px 16px; font-size:13.5px; font-weight:600; cursor:pointer;" style-hover="background:#F4F2EE;">Cancel</button>
+          <button onClick="{{ applyTweak }}" style="background:#181B1E; border:none; color:#fff; border-radius:9px; padding:10px 18px; font-size:13.5px; font-weight:600; cursor:pointer;" style-hover="background:#33383B;">Apply &amp; approve</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== AGENT WIZARD ===== -->
+  <sc-if value="{{ wizardOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; inset:0; background:rgba(24,27,30,0.4); z-index:80; display:grid; place-items:center;" onClick="{{ closeWizard }}">
+      <div onClick="{{ stop }}" style="width:560px; background:#fff; border-radius:16px; padding:26px 28px; animation:popIn 0.25s ease both; box-shadow:0 24px 64px rgba(24,27,30,0.18);">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="flex:1;">
+            <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:600; font-size:18px;">New data agent</div>
+            <div style="margin-top:3px; font-size:12.5px; color:#5C6468;">{{ wizStepLabel }}</div>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <sc-for list="{{ wizDots }}" as="wd" hint-placeholder-count="4">
+              <div style="width:22px; height:4px; border-radius:99px; background:{{ wd.bg }};"></div>
+            </sc-for>
+          </div>
+        </div>
+
+        <sc-if value="{{ wizIs1 }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:20px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px;">
+            <sc-for list="{{ wizCarriers }}" as="wc" hint-placeholder-count="6">
+              <div onClick="{{ wc.pick }}" style="border:1.5px solid {{ wc.border }}; background:{{ wc.bg }}; border-radius:11px; padding:14px 12px; cursor:pointer; text-align:center;" style-hover="border-color:#B01E36;">
+                <div style="font-family:'Spline Sans Mono',monospace; font-size:11px; font-weight:600; color:#5C6468; display:inline-block; border:1px solid #E2DFD8; border-radius:5px; padding:3px 7px; background:#fff;">{{ wc.mono }}</div>
+                <div style="margin-top:8px; font-size:12.5px; font-weight:600;">{{ wc.name }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ wizIs2 }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:20px; display:flex; flex-direction:column; gap:9px;">
+            <sc-for list="{{ wizTypes }}" as="wt" hint-placeholder-count="3">
+              <div onClick="{{ wt.pick }}" style="display:flex; align-items:center; gap:12px; border:1.5px solid {{ wt.border }}; background:{{ wt.bg }}; border-radius:11px; padding:13px 16px; cursor:pointer;" style-hover="border-color:#B01E36;">
+                <div style="width:18px; height:18px; border-radius:5px; border:1.5px solid {{ wt.boxBorder }}; background:{{ wt.boxBg }}; display:grid; place-items:center; color:#fff; font-size:11px; font-weight:700;">{{ wt.mark }}</div>
+                <div><div style="font-size:13.5px; font-weight:600;">{{ wt.name }}</div><div style="font-size:12px; color:#8E938F;">{{ wt.sub }}</div></div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ wizIs3 }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:8px;">
+            <sc-for list="{{ wizClients }}" as="wcl" hint-placeholder-count="6">
+              <div onClick="{{ wcl.pick }}" style="border:1.5px solid {{ wcl.border }}; background:{{ wcl.bg }}; color:{{ wcl.color }}; border-radius:99px; padding:8px 15px; font-size:13px; font-weight:600; cursor:pointer;" style-hover="border-color:#B01E36;">{{ wcl.name }}</div>
+            </sc-for>
+          </div>
+          <div style="margin-top:14px; font-size:12.5px; color:#8E938F;">Plan mapping is inferred from the carrier's file layout — you can adjust it after the first pull.</div>
+        </sc-if>
+
+        <sc-if value="{{ wizIs4 }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:20px; display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <div style="font-size:12.5px; font-weight:600; color:#454B4E; margin-bottom:6px;">Portal username</div>
+              <input defaultValue="hc-svc-account@healthconsultants.com" style="width:100%; padding:10px 13px; border:1px solid #D9D6CF; border-radius:9px; font-size:13.5px; background:#fff;">
+            </div>
+            <div>
+              <div style="font-size:12.5px; font-weight:600; color:#454B4E; margin-bottom:6px;">Portal password</div>
+              <input type="password" defaultValue="••••••••••••" style="width:100%; padding:10px 13px; border:1px solid #D9D6CF; border-radius:9px; font-size:13.5px; background:#fff;">
+              <div style="margin-top:5px; font-size:11.5px; color:#8E938F;">Stored in the credential vault — encrypted, never shown to Copilot in plain text.</div>
+            </div>
+            <div>
+              <div style="font-size:12.5px; font-weight:600; color:#454B4E; margin-bottom:6px;">Run schedule</div>
+              <select onChange="{{ onWizDay }}" style="width:100%; padding:10px 13px; border:1px solid #D9D6CF; border-radius:9px; font-size:13.5px; background:#fff; color:#181B1E;">
+                <option>5th of each month · 6:00 AM</option>
+                <option>1st of each month · 6:00 AM</option>
+                <option>7th of each month · 6:00 AM</option>
+                <option>10th of each month · 6:00 AM</option>
+              </select>
+              <div style="margin-top:5px; font-size:11.5px; color:#8E938F;">The agent retries daily for 5 days if the carrier hasn't posted files yet.</div>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="margin-top:24px; display:flex; gap:9px; justify-content:flex-end; border-top:1px solid #EEEBE5; padding-top:18px;">
+          <button onClick="{{ wizBack }}" style="background:#fff; border:1px solid #D9D6CF; color:#5C6468; border-radius:9px; padding:10px 16px; font-size:13.5px; font-weight:600; cursor:pointer;" style-hover="background:#F4F2EE;">{{ wizBackLabel }}</button>
+          <button onClick="{{ wizNext }}" style="background:#B01E36; border:none; color:#fff; border-radius:9px; padding:10px 18px; font-size:13.5px; font-weight:600; cursor:pointer; opacity:{{ wizNextOpacity }};" style-hover="background:#931A2E;">{{ wizNextLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== TOAST ===== -->
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; bottom:26px; left:50%; transform:translateX(-50%); z-index:100; background:#181B1E; color:#FAF9F7; border-radius:11px; padding:13px 20px; font-size:13.5px; font-weight:500; box-shadow:0 12px 32px rgba(24,27,30,0.25); animation:popIn 0.25s ease both; display:flex; align-items:center; gap:10px;">
+      <div style="color:#6FCF97;">✓</div> {{ toast }}
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    screen: 'login',
+    clientId: 'cascade',
+    clientTab: 'overview',
+    copilotOpen: false,
+    copilotExpanded: false,
+    chat: [{ role: 'ai', text: "Morning, Dana — I'm caught up on your book. Three approvals are waiting on you and I flagged four data items overnight. Ask me anything, or have me model a scenario." }],
+    typing: false,
+    approvals: { cascadeUW: 'awaiting', harborIBNP: 'awaiting', orionMonthly: 'awaiting', brightlineUW: 'blocked' },
+    expandedQueue: 'cascadeUW',
+    tweakOpen: false, tweakMed: 7.1, tweakRx: 9.2,
+    toast: null,
+    wizardOpen: false, wizStep: 1, wizCarrier: null, wizSel: [], wizCl: [], wizDay: '5th of each month · 6:00 AM',
+    artifactReady: true, artifactSaved: false,
+    agents: [
+      { id: 'a1', carrier: 'UnitedHealthcare', mono: 'UHC', pulls: 'Enrollment · Paid claims · HCC', clients: 'Cascade County Schools, Summit Ridge Foods', sched: '5th of each month · 6:00 AM', last: 'Jun 5, 6:04 AM · 4 files ingested', status: 'ok' },
+      { id: 'a2', carrier: 'Cigna', mono: 'CIG', pulls: 'Enrollment · Paid claims', clients: 'Brightline Manufacturing, Veridian Hotels', sched: '5th of each month · 6:00 AM', last: 'Jun 5 · sign-in failed (password rotated)', status: 'failed' },
+      { id: 'a3', carrier: 'Express Scripts', mono: 'ESI', pulls: 'Rx claims · Rebates', clients: 'Cascade County Schools, Harbor Regional Health', sched: '6th of each month · 6:00 AM', last: 'Jun 6, 6:11 AM · 3 files ingested', status: 'ok' },
+      { id: 'a4', carrier: 'Aetna', mono: 'AET', pulls: 'Enrollment · Paid claims · HCC', clients: 'Orion Logistics Group', sched: '5th of each month · 7:00 AM', last: 'Jun 5, 7:02 AM · 3 files ingested', status: 'ok' },
+      { id: 'a5', carrier: 'CVS Caremark', mono: 'CVS', pulls: 'Rx claims', clients: 'Brightline Manufacturing, Summit Ridge Foods', sched: '7th of each month · 6:00 AM', last: 'Jun 7, 6:01 AM · 2 files ingested', status: 'ok' },
+      { id: 'a6', carrier: 'UMR', mono: 'UMR', pulls: 'Enrollment · Paid claims · HCC', clients: 'Harbor Regional Health', sched: '5th of each month · 6:30 AM', last: 'Jun 5, 6:33 AM · 5 files ingested', status: 'ok' }
+    ],
+    savedAnalyses: [
+      { title: 'High-cost claimant impact — Brightline Manufacturing', meta: 'Jun 3, 2026 · Dana Kim with Copilot' },
+      { title: 'COBRA continuation scenario — Harbor Regional Health', meta: 'May 21, 2026 · Priya Shah with Copilot' }
+    ]
+  };
+
+  PEOPLE = { DK: { name: 'Dana Kim', bg: '#181B1E' }, MR: { name: 'Marcus Reed', bg: '#8A6D3B' }, PS: { name: 'Priya Shah', bg: '#5550C7' }, TA: { name: 'Tom Alvarez', bg: '#3E6B8A' } };
+
+  CLIENTS = [
+    { id: 'cascade', name: 'Cascade County Schools', monos: ['UHC', 'ESI'], ee: '2,340', pmpm: '$612', renewal: 'Sep 1, 2026', team: ['DK', 'MR'], alert: 'Enrollment anomaly', meta: 'Self-funded · UnitedHealthcare medical · Express Scripts Rx · 2,340 employees · renews Sep 1, 2026' },
+    { id: 'brightline', name: 'Brightline Manufacturing', monos: ['CIG', 'CVS'], ee: '1,180', pmpm: '$574', renewal: 'Jan 1, 2027', team: ['DK', 'PS'], alert: 'High-cost claimant', meta: 'Self-funded · Cigna medical · CVS Caremark Rx · 1,180 employees · renews Jan 1, 2027' },
+    { id: 'harbor', name: 'Harbor Regional Health', monos: ['UMR', 'ESI'], ee: '5,608', pmpm: '$649', renewal: 'Jul 1, 2026', team: ['PS', 'TA', 'DK'], alert: 'Lag pattern shift', meta: 'Self-funded · UMR medical · Express Scripts Rx · 5,608 employees · renews Jul 1, 2026' },
+    { id: 'orion', name: 'Orion Logistics Group', monos: ['AET'], ee: '3,420', pmpm: '$538', renewal: 'Oct 1, 2026', team: ['MR', 'DK'], alert: null, meta: 'Self-funded · Aetna medical + Rx · 3,420 employees · renews Oct 1, 2026' },
+    { id: 'veridian', name: 'Veridian Hotels', monos: ['CIG'], ee: '880', pmpm: '$591', renewal: 'Nov 1, 2026', team: ['TA', 'PS'], alert: 'Data feed late', meta: 'Self-funded · Cigna medical + Rx · 880 employees · renews Nov 1, 2026' },
+    { id: 'summit', name: 'Summit Ridge Foods', monos: ['UHC', 'CVS'], ee: '1,975', pmpm: '$556', renewal: 'Jul 1, 2026', team: ['MR'], alert: null, meta: 'Self-funded · UnitedHealthcare medical · CVS Caremark Rx · 1,975 employees · renews Jul 1, 2026' }
+  ];
+
+  QUEUE_DEF = [
+    {
+      id: 'cascadeUW', clientId: 'cascade', client: 'Cascade County Schools', title: '9/1 Renewal Underwriting', type: 'Underwriting', tweakable: true,
+      oneliner: 'Recommends +5.4% vs the carrier\u2019s +7.0% ask',
+      chainMini: 'Copilot → Marcus ✓ → You → Priya',
+      summary: 'Rolled forward from the 2025 study with paid claims through May. Medical trend re-fit to 7.1% on emerging experience; Rx trend eased to 9.2% under the new Express Scripts contract terms. Credibility 82% on 24 months of experience. April\u2019s enrollment dip (plant closure) is carried into the exposure basis. Recommended renewal action: +5.4%, versus the carrier\u2019s +7.0% ask.',
+      diffs: [
+        { label: 'Medical trend', from: '6.8%', to: '7.1%', note: 'emerging experience' },
+        { label: 'Rx trend', from: '9.5%', to: '9.2%', note: 'new ESI contract terms' },
+        { label: 'Credibility', from: '80%', to: '82%', note: '24 months of experience' },
+        { label: 'Renewal action', from: '—', to: '+5.4%', note: 'vs +7.0% carrier ask' }
+      ],
+      chain: [{ n: 'Copilot · draft', d: 'Jun 8, 6:12 AM' }, { n: 'Marcus Reed · peer review', d: 'Jun 10 · approved with note' }, { n: 'Dana Kim · approve', d: 'waiting on you' }, { n: 'Priya Shah · release to client', d: 'after your approval' }]
+    },
+    {
+      id: 'harborIBNP', clientId: 'harbor', client: 'Harbor Regional Health', title: 'Q2 IBNP Estimate', type: 'IBNP', tweakable: false,
+      oneliner: 'Completion factors re-fit; estimate moves to $4.58M',
+      chainMini: 'Copilot → Tom ✓ → You → Priya',
+      summary: 'UMR\u2019s claims processor migration shifted the paid lag pattern by roughly 0.4 months. I re-fit completion factors on post-migration lags and back-tested against the last three quarters (mean absolute error 2.1%). The Q2 estimate moves from $4.21M to $4.58M; margin held at 6%.',
+      diffs: [
+        { label: 'Completion factor · mo 1', from: '0.42', to: '0.38', note: 'post-migration lag' },
+        { label: 'IBNP estimate', from: '$4.21M', to: '$4.58M', note: '+8.8%' },
+        { label: 'Explicit margin', from: '6.0%', to: '6.0%', note: 'unchanged' }
+      ],
+      chain: [{ n: 'Copilot · draft', d: 'Jun 9, 6:20 AM' }, { n: 'Tom Alvarez · peer review', d: 'Jun 11 · approved' }, { n: 'Dana Kim · approve', d: 'waiting on you' }, { n: 'Priya Shah · release', d: 'after your approval' }]
+    },
+    {
+      id: 'orionMonthly', clientId: 'orion', client: 'Orion Logistics Group', title: 'May Monthly Reporting', type: 'Monthly report', tweakable: false,
+      oneliner: 'Clean roll-forward — nothing unusual flagged',
+      chainMini: 'Copilot → Marcus ✓ → You',
+      summary: 'May data ingested from Aetna on the 5th and reconciled to the penny against the carrier control totals. YTD loss ratio moves 86.1% → 87.4%, in line with seasonality. No new claimants over $200K; enrollment steady. Nothing unusual flagged.',
+      diffs: [
+        { label: 'YTD loss ratio', from: '86.1%', to: '87.4%', note: 'in line with seasonality' },
+        { label: 'Paid PMPM', from: '$531', to: '$538', note: 'May incurral' },
+        { label: 'Members over $200K', from: '3', to: '3', note: 'no new entrants' }
+      ],
+      chain: [{ n: 'Copilot · draft', d: 'Jun 7, 6:30 AM' }, { n: 'Marcus Reed · peer review', d: 'Jun 9 · approved' }, { n: 'Dana Kim · approve', d: 'waiting on you' }, { n: 'Auto-deliver to client portal', d: 'after your approval' }]
+    },
+    {
+      id: 'brightlineUW', clientId: 'brightline', client: 'Brightline Manufacturing', title: '1/1 UW Refresh — HCC impact', type: 'Underwriting', tweakable: false,
+      oneliner: 'Blocked — waiting on stop-loss reimbursement confirmation',
+      chainMini: 'Copilot drafting…',
+      summary: 'A claimant crossed $412K paid (oncology), above the $250K specific stop-loss deductible. I\u2019ve drafted the refresh with the claimant lasered per the policy terms, but I\u2019m holding it until the carrier confirms the reimbursement amount — expected by Jun 16.',
+      diffs: [
+        { label: 'Claims over deductible', from: '$0', to: '$162K', note: 'pending reimbursement' },
+        { label: 'Net paid claims · YTD', from: '$4.86M', to: '$4.70M', note: 'after expected recovery' }
+      ],
+      chain: [{ n: 'Copilot · draft', d: 'in progress — blocked on carrier' }, { n: 'Marcus Reed · peer review', d: 'queued' }, { n: 'Dana Kim · approve', d: 'queued' }, { n: 'Priya Shah · release', d: 'queued' }]
+    }
+  ];
+
+  VAULT = [
+    { file: 'Summit Ridge Foods — 7/1 Renewal Underwriting (Final).xlsx', ext: 'XLS', tag: 'Underwriting', client: 'Summit Ridge Foods', by: 'Priya Shah', date: 'May 28, 2026', ver: 'v3 · final' },
+    { file: 'Orion Logistics — April Monthly Report.pdf', ext: 'PDF', tag: 'Monthly report', client: 'Orion Logistics Group', by: 'Marcus Reed', date: 'May 15, 2026', ver: 'v1 · final' },
+    { file: 'Harbor Regional Health — Q1 IBNP Opinion Letter.pdf', ext: 'PDF', tag: 'IBNP', client: 'Harbor Regional Health', by: 'Dana Kim', date: 'Apr 22, 2026', ver: 'v2 · final' },
+    { file: 'Brightline — Stop-Loss Placement Analysis.xlsx', ext: 'XLS', tag: 'Analysis', client: 'Brightline Manufacturing', by: 'Dana Kim', date: 'Apr 10, 2026', ver: 'v1 · final' },
+    { file: 'Cascade County Schools — 2025 Plan Year Settlement.pdf', ext: 'PDF', tag: 'Settlement', client: 'Cascade County Schools', by: 'Priya Shah', date: 'Mar 30, 2026', ver: 'v4 · final' }
+  ];
+
+  SEEDS = {
+    cascade: { ee: 2340, medP: 498.20, rxP: 114.28, lr: 91.8, target: 92.5, ibnpM: 2.94, action: 5.4, ask: 7.0, medT: 7.1, rxT: 9.2, cred: 82, ssl: '$300K', split: 0.80, uwTitle: '9/1/2026 renewal study', rxSrc: 'Copilot fit · new ESI terms', ibnpNote: 'Factors are fit on 24 months of UHC paid lags; Rx runs out in under a month and contributes little to the reserve. April\u2019s enrollment dip lowers the exposure basis for the May incurral — already reflected here.', plans: [['PPO-1', 1212], ['HDHP-2', 574], ['HMO-3', 554]] },
+    brightline: { ee: 1180, medP: 462.33, rxP: 111.77, lr: 96.4, target: 93.0, ibnpM: 1.62, action: 8.9, ask: 9.5, medT: 7.4, rxT: 9.8, cred: 71, ssl: '$250K', split: 0.78, uwTitle: '1/1/2027 renewal study · drafting', rxSrc: 'Copilot fit', ibnpNote: 'The reserve holds the oncology claimant at full incurred cost; the expected $162K stop-loss recovery is tracked as a receivable rather than netted out of IBNP.', plans: [['PPO', 742], ['HDHP', 438]] },
+    harbor: { ee: 5608, medP: 529.40, rxP: 119.52, lr: 88.9, target: 91.0, ibnpM: 4.58, ibnpSub: 'Q2 draft · awaiting you', action: 2.8, ask: 4.5, medT: 6.9, rxT: 9.0, cred: 95, ssl: '$400K', split: 0.85, uwTitle: '7/1/2026 renewal · released Apr 22', dev: [0.38, 0.70, 0.85, 0.92, 0.96, 0.985], rxSrc: 'Copilot fit', ibnpNote: 'UMR\u2019s processor migration slowed month-1 completion from 42% to 38%. Factors were re-fit on post-migration lags only and back-tested across three quarters (MAE 2.1%).', plans: [['EPO', 3120], ['PPO Buy-Up', 1604], ['HDHP', 884]] },
+    orion: { ee: 3420, medP: 441.08, rxP: 97.13, lr: 87.4, target: 90.5, ibnpM: 2.18, action: 3.1, ask: 5.0, medT: 6.7, rxT: 8.8, cred: 88, ssl: '$350K', split: 0.80, uwTitle: '10/1/2026 renewal · opens Jul 1', rxSrc: 'Copilot early read', ibnpNote: 'Aetna lags are stable; factors unchanged since the Q1 review. The reserve covers roughly 1.9 months of claims at the current incurral rate.', plans: [['PPO', 2210], ['HDHP', 1210]] },
+    veridian: { ee: 880, medP: 478.85, rxP: 112.49, lr: 93.2, target: 92.0, ibnpM: 0.71, ibnpSub: 'as of Apr 2026 · May pending', action: 6.2, ask: 7.5, medT: 7.2, rxT: 9.4, cred: 64, ssl: '$200K', split: 0.75, uwTitle: '11/1/2026 renewal · opens Aug 1', rxSrc: 'Copilot early read', ibnpNote: 'May paid data hasn\u2019t landed (Cigna feed late), so the triangle\u2019s latest diagonal is April. I\u2019ll refresh the estimate the moment the agent ingests May files.', plans: [['PPO', 624], ['HDHP', 256]] },
+    summit: { ee: 1975, medP: 451.20, rxP: 105.27, lr: 84.1, target: 89.0, ibnpM: 1.05, action: 2.9, ask: 4.0, medT: 6.5, rxT: 8.6, cred: 78, ssl: '$275K', split: 0.82, uwTitle: '7/1/2026 renewal · released May 28', rxSrc: 'Copilot fit', ibnpNote: 'Lags are short and stable; generic dispensing at 91.4% keeps the Rx runout immaterial. Nothing notable this quarter.', plans: [['PPO', 1318], ['HDHP', 657]] }
+  };
+
+  buildTabs(cv, S, cBase, STATUS) {
+    const seeds = this.SEEDS[S.clientId] || this.SEEDS.cascade;
+    const fmt$ = (n) => '$' + n.toFixed(2);
+    const fmt0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    const tabs = [['overview', 'Overview'], ['exp', 'Monthly experience'], ['ibnp', 'IBNP'], ['uw', 'Underwriting'], ['contrib', 'Contributions']];
+    cv.tabs = tabs.map(t => {
+      const on = S.clientTab === t[0];
+      return { label: t[1], weight: on ? 600 : 500, color: on ? '#181B1E' : '#7A817C', line: on ? '#B01E36' : 'transparent', go: () => this.setState({ clientTab: t[0] }) };
+    });
+    cv.tabOverview = S.clientTab === 'overview'; cv.tabExp = S.clientTab === 'exp'; cv.tabIBNP = S.clientTab === 'ibnp'; cv.tabUW = S.clientTab === 'uw'; cv.tabContrib = S.clientTab === 'contrib';
+
+    // -- monthly experience --
+    cv.expTarget = seeds.target.toFixed(1) + '%';
+    cv.expBars = cv.exp.map(r => {
+      const lr = parseFloat(r.lr);
+      return { m: r.m.slice(0, 3), v: r.lr, h: Math.max(18, Math.round((lr - 72) * 5.2)), bg: lr > seeds.target ? '#B01E36' : '#181B1E' };
+    });
+    cv.expRows = cv.exp.map(r => {
+      const tot = parseFloat(r.tot.replace('$', ''));
+      const lr = parseFloat(r.lr);
+      return Object.assign({}, r, { prem: fmt$(tot / (lr / 100)) });
+    });
+    cv.plans = seeds.plans.map((p, i) => {
+      const w = Math.sin((i + 1) * 1.7);
+      return { name: p[0], ee: p[1].toLocaleString('en-US'), pmpm: fmt$((seeds.medP + seeds.rxP) * (1 + w * 0.08)), lr: (seeds.lr + w * 2.4).toFixed(1) + '%' };
+    });
+    const EXPST = {
+      cascade: { t: 'Drafting · data complete', sub: 'Copilot is assembling the May package — ready ~Jun 14', c: '#5C6468', bg: '#F0EEE8' },
+      brightline: { t: 'Delivered Jun 9', sub: 'Approved by you · auto-delivered to the client portal and archived to the vault', c: '#1E7A4D', bg: '#E6F2EB' },
+      harbor: { t: 'Drafting · data complete', sub: 'Copilot is assembling the May package — ready ~Jun 14', c: '#5C6468', bg: '#F0EEE8' },
+      veridian: { t: 'Blocked · feed late', sub: 'Waiting on Cigna May files — the agent retries daily', c: '#B01E36', bg: '#FBEDEA' },
+      summit: { t: 'Delivered Jun 8', sub: 'Approved by you · auto-delivered to the client portal and archived to the vault', c: '#1E7A4D', bg: '#E6F2EB' }
+    };
+    let est = EXPST[S.clientId];
+    cv.expCanReview = false;
+    if (S.clientId === 'orion') {
+      if (S.approvals.orionMonthly === 'awaiting') { est = { t: 'Awaiting your approval', sub: 'Rolled forward and peer-reviewed — one click from delivery', c: '#9A6700', bg: '#FBF1DC' }; cv.expCanReview = true; }
+      else if (S.approvals.orionMonthly === 'approved') { est = { t: 'Delivered just now', sub: 'Approved by you · delivered to the client portal and archived to the vault', c: '#1E7A4D', bg: '#E6F2EB' }; }
+      else { est = { t: 'Changes requested', sub: 'Back with Marcus Reed for revision', c: '#B01E36', bg: '#FBEDEA' }; }
+    }
+    cv.expStatus = est.t; cv.expStatusSub = est.sub; cv.expStColor = est.c; cv.expStBg = est.bg;
+    cv.expGoQueue = () => this.setState({ screen: 'queue', expandedQueue: 'orionMonthly' });
+
+    // -- ibnp --
+    const ult = seeds.ee * 2.18 * (seeds.medP + seeds.rxP) / 1000;
+    const dev = seeds.dev || [0.40, 0.71, 0.85, 0.92, 0.96, 0.985];
+    const MIN = ['Dec 25', 'Jan 26', 'Feb 26', 'Mar 26', 'Apr 26', 'May 26'];
+    cv.triRows = MIN.map((m, i) => {
+      const u = ult * (1 + Math.sin(i * 2.3) * 0.05);
+      const cells = [];
+      for (let j = 0; j < 6; j++) {
+        if (i + j <= 5) {
+          const onDiag = i + j === 5;
+          cells.push({ v: '$' + Math.round(u * dev[j]).toLocaleString('en-US'), c: onDiag ? '#181B1E' : '#5C6468', w: onDiag ? 600 : 400, bg: onDiag ? '#FCF6E9' : 'transparent' });
+        } else { cells.push({ v: '', c: '#C8C4BB', w: 400, bg: 'transparent' }); }
+      }
+      return { m, cells, ult: '$' + Math.round(u).toLocaleString('en-US') };
+    });
+    cv.triFactors = dev.map(d => (d * 100).toFixed(1) + '%');
+    cv.ibnpCards = [
+      { label: 'IBNP estimate', v: '$' + seeds.ibnpM.toFixed(2) + 'M', sub: seeds.ibnpSub || 'as of May 2026' },
+      { label: 'Explicit margin', v: '6.0%', sub: 'held constant' },
+      { label: 'Method', v: 'CL + BF', sub: 'chain-ladder · BF blend on recent months' },
+      { label: 'Back-test', v: '2.1% MAE', sub: 'last 3 quarters · actual vs estimate' }
+    ];
+    cv.ibnpNote = seeds.ibnpNote;
+    cv.ibnpCanReview = S.clientId === 'harbor' && S.approvals.harborIBNP === 'awaiting';
+    cv.ibnpGoQueue = () => this.setState({ screen: 'queue', expandedQueue: 'harborIBNP' });
+
+    // -- underwriting --
+    const trendF = Math.pow(1 + seeds.medT / 100, 14 / 12);
+    const base = seeds.medP + seeds.rxP;
+    const trended = base * trendF;
+    const manual = trended * 1.14;
+    const cred = seeds.cred / 100;
+    const blend = trended * cred + manual * (1 - cred);
+    const retention = blend * 0.125;
+    const stoploss = base * 0.075;
+    const reqPMPM = blend + retention + stoploss;
+    const curPMPM = reqPMPM / (1 + seeds.action / 100);
+    cv.uwAction = (seeds.action >= 0 ? '+' : '') + seeds.action.toFixed(1) + '%';
+    cv.uwAsk = 'carrier ask ' + (seeds.ask >= 0 ? '+' : '') + seeds.ask.toFixed(1) + '%';
+    cv.uwTitle = seeds.uwTitle;
+    let uwst;
+    if (S.clientId === 'cascade') { const s = STATUS[S.approvals.cascadeUW]; uwst = { label: s.label, c: s.color, bg: s.bg }; }
+    else uwst = ({ brightline: { label: 'Drafting · blocked on carrier', c: '#5C6468' }, harbor: { label: 'Released Apr 22 · in vault', c: '#1E7A4D' }, orion: { label: 'Study opens Jul 1', c: '#5C6468' }, veridian: { label: 'Study opens Aug 1', c: '#5C6468' }, summit: { label: 'Released May 28 · in vault', c: '#1E7A4D' } })[S.clientId];
+    cv.uwStatusLabel = uwst.label; cv.uwStColor = uwst.c;
+    cv.uwCanReview = S.clientId === 'cascade' && S.approvals.cascadeUW === 'awaiting';
+    cv.uwGoQueue = () => this.setState({ screen: 'queue', expandedQueue: 'cascadeUW' });
+    cv.uwAssump = [
+      { label: 'Medical trend', v: seeds.medT.toFixed(1) + '%', src: 'Copilot fit · emerging experience' },
+      { label: 'Rx trend', v: seeds.rxT.toFixed(1) + '%', src: seeds.rxSrc },
+      { label: 'Credibility', v: seeds.cred + '%', src: '24 months of experience' },
+      { label: 'Stop-loss · specific', v: seeds.ssl, src: 'policy terms' }
+    ];
+    cv.rateDev = [
+      { label: 'Experience claims PMPM · incurred', v: fmt$(base), note: '12 months ending May 2026' },
+      { label: 'Trend to policy midpoint · 14 mo', v: '× ' + trendF.toFixed(3), note: seeds.medT.toFixed(1) + '% med · ' + seeds.rxT.toFixed(1) + '% Rx' },
+      { label: 'Trended experience claims', v: fmt$(trended), note: '' },
+      { label: 'Manual rate PMPM', v: fmt$(manual), note: 'book rate · area-adjusted' },
+      { label: 'Credibility-blended claims', v: fmt$(blend), note: seeds.cred + '% experience · ' + (100 - seeds.cred) + '% manual' },
+      { label: 'Retention & administration', v: '+ ' + fmt$(retention), note: '12.5% of claims' },
+      { label: 'Stop-loss premium', v: '+ ' + fmt$(stoploss), note: 'specific ' + seeds.ssl },
+      { label: 'Required premium PMPM', v: fmt$(reqPMPM), note: '', strong: true },
+      { label: 'Current premium PMPM', v: fmt$(curPMPM), note: 'in force' }
+    ].map(r => ({ label: r.label, v: r.v, note: r.note, weight: r.strong ? 600 : 500, bg: r.strong ? '#FBFAF7' : '#fff' }));
+
+    // -- contributions --
+    const tiersDef = [['Employee only', 1.0, 0.58], ['Employee + spouse', 2.05, 0.14], ['Employee + child(ren)', 1.85, 0.12], ['Family', 3.10, 0.16]];
+    const denom = tiersDef.reduce((a, t) => a + t[1] * t[2], 0);
+    const baseRate = (reqPMPM * 2.18) / denom;
+    cv.tiers = tiersDef.map(t => {
+      const rate = baseRate * t[1];
+      const cur = rate / (1 + seeds.action / 100);
+      const eeNow = cur * (1 - seeds.split);
+      const eeNew = rate * (1 - seeds.split);
+      return { tier: t[0], ee: Math.round(seeds.ee * t[2]).toLocaleString('en-US'), rate: fmt0(rate), er: fmt0(rate * seeds.split), now: fmt0(eeNow), prop: fmt0(eeNew), d: '+$' + Math.round(eeNew - eeNow).toLocaleString('en-US') + '/mo' };
+    });
+    cv.contribMeta = Math.round(seeds.split * 100) + ' / ' + Math.round((1 - seeds.split) * 100) + ' employer-led · proposed rates effective ' + cBase.renewal;
+    cv.contribNote = '✦ Proposed employee contributions carry the ' + cv.uwAction + ' renewal action at the current ' + Math.round(seeds.split * 100) + ' / ' + Math.round((1 - seeds.split) * 100) + ' split. Ask Copilot to model flat-dollar increases, a wellness credit, or an HDHP buy-down instead.';
+    cv.askCopilot = () => this.setState({ copilotOpen: true });
+  }
+
+  WIZ_CARRIERS = [{ mono: 'UHC', name: 'UnitedHealthcare' }, { mono: 'CIG', name: 'Cigna' }, { mono: 'AET', name: 'Aetna' }, { mono: 'CVS', name: 'CVS Caremark' }, { mono: 'UMR', name: 'UMR' }, { mono: 'ESI', name: 'Express Scripts' }];
+  WIZ_TYPES = [{ id: 'enr', name: 'Monthly enrollment by plan', sub: 'Subscriber & member counts, by plan and tier' }, { id: 'clm', name: 'Monthly paid claims by plan', sub: 'Med/Rx paid amounts with incurred dates' }, { id: 'hcc', name: 'High-cost claimant report', sub: 'Claimants over the stop-loss tracking threshold' }];
+
+  showToast(text) {
+    clearTimeout(this._tt);
+    this.setState({ toast: text });
+    this._tt = setTimeout(() => this.setState({ toast: null }), 4200);
+  }
+
+  go(screen) { this.setState({ screen }); }
+  openClient(id) { this.setState({ screen: 'client', clientId: id, clientTab: 'overview' }); }
+
+  approve(id) {
+    const item = this.QUEUE_DEF.find(q => q.id === id);
+    const approvals = Object.assign({}, this.state.approvals); approvals[id] = 'approved';
+    this.setState({ approvals });
+    const last = id === 'orionMonthly' ? 'delivering to the client portal and archiving to the vault' : 'routed to Priya Shah for release';
+    this.showToast(item.title + ' approved — ' + last + '.');
+  }
+  sendBack(id) {
+    const approvals = Object.assign({}, this.state.approvals); approvals[id] = 'changes';
+    this.setState({ approvals });
+    this.showToast('Sent back to the preparer with your note.');
+  }
+
+  ask(key) {
+    const chipQ = { enroll: 'Why did April enrollment drop?', scenario: 'Model Rx trend at 10.5%', renewal: 'Where does the 9/1 renewal stand?' }[key];
+    const answers = {
+      enroll: { text: 'April\u2019s dip is concentrated in plan HDHP-2: 612 → 574 employees (−6.2%). I cross-checked the payroll extract — all 38 terminations trace to the Maple St. plant closure on Apr 3, so it\u2019s a true enrollment change, not a data error. PPO-1 (−0.3%) and HMO-3 (+0.1%) are stable, and 9 COBRA elections have come through so far. The lower exposure is already reflected in the 9/1 draft.' },
+      scenario: { text: 'Done — I stress-tested the 9/1 renewal with Rx trend at 10.5% versus 9.2% in the draft. The recommended action moves from +5.4% to +6.1%, still under the carrier\u2019s +7.0% ask. Here\u2019s the working spreadsheet:', artifact: true },
+      renewal: { text: 'The 9/1 underwriting is drafted and through Marcus\u2019s peer review — it\u2019s waiting on your approval in the queue. Headline: +5.4% recommended vs the carrier\u2019s +7.0% ask, on med trend 7.1%, Rx trend 9.2%, credibility 82%. Once you approve, Priya releases it and the final file is archived to the vault.' }
+    };
+    const a = answers[key];
+    this.setState({ chat: this.state.chat.concat([{ role: 'user', text: chipQ }]), typing: true });
+    setTimeout(() => {
+      this.setState({ chat: this.state.chat.concat([{ role: 'ai', text: a.text, artifact: !!a.artifact }]), typing: false, artifactReady: this.state.artifactReady || !!a.artifact });
+    }, 1100);
+  }
+
+  genericAnswer(q) {
+    this.setState({ chat: this.state.chat.concat([{ role: 'user', text: q }]), typing: true });
+    setTimeout(() => {
+      this.setState({ chat: this.state.chat.concat([{ role: 'ai', text: 'From May data: the rolling-12 loss ratio is 91.8% against a 92.5% target, the trend fit is stable, and no new claimants have crossed $200K. Want me to turn that into a scenario? I can build a working spreadsheet you can save.' }]), typing: false });
+    }, 1100);
+  }
+
+  renderVals() {
+    const S = this.state;
+    const screen = S.screen;
+    const isApp = screen !== 'login';
+    const awaitingIds = this.QUEUE_DEF.filter(q => S.approvals[q.id] === 'awaiting').map(q => q.id);
+
+    // ---- nav ----
+    const ICONS = {
+      home: 'M3 11.2 12 3.5l9 7.7 M5.5 9.7V20h13V9.7',
+      queue: 'M9 11.5l2.6 2.6L20 5.6 M20 12v6.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2h9',
+      agents: 'M13 2.5 4 14.5h6.4L9.5 21.5l9-12h-6.4z',
+      vault: 'M20.5 8.2V20h-17V8.2 M2.5 3.5h19v4.7h-19z M9.8 12.5h4.4'
+    };
+    const navDef = [
+      { id: 'dashboard', label: 'Home', icon: ICONS.home },
+      { id: 'queue', label: 'Review queue', icon: ICONS.queue, badge: awaitingIds.length || null },
+      { id: 'agents', label: 'Data agents', icon: ICONS.agents },
+      { id: 'vault', label: 'Deliverables vault', icon: ICONS.vault }
+    ];
+    const navItems = navDef.map(n => {
+      const active = screen === n.id || (n.id === 'dashboard' && screen === 'client');
+      return { label: n.label, icon: n.icon, badge: n.badge, go: () => this.go(n.id), bg: active ? '#EDEAE3' : 'transparent', color: active ? '#181B1E' : '#454B4E', iconColor: active ? '#181B1E' : '#7A817C', weight: active ? 600 : 500 };
+    });
+    const bookNav = this.CLIENTS.map(c => {
+      const active = screen === 'client' && S.clientId === c.id;
+      return { name: c.name, go: () => this.openClient(c.id), dot: c.alert ? '#D89C1D' : '#CBC7BE', bg: active ? '#EDEAE3' : 'transparent', color: active ? '#181B1E' : '#5C6468', weight: active ? 600 : 400 };
+    });
+
+    // ---- statuses ----
+    const STATUS = {
+      awaiting: { label: 'Awaiting your approval', color: '#9A6700', bg: '#FBF1DC' },
+      approved: { label: 'Approved · with FM for release', color: '#1E7A4D', bg: '#E6F2EB' },
+      changes: { label: 'Changes requested', color: '#B01E36', bg: '#FBEDEA' },
+      blocked: { label: 'Blocked · waiting on carrier', color: '#5C6468', bg: '#F0EEE8' }
+    };
+
+    // ---- dashboard ----
+    const alerts = [
+      { tag: 'High-cost claimant', tagColor: '#B01E36', tagBg: '#FBEDEA', client: 'Brightline Manufacturing', text: 'A claimant crossed $412K paid (oncology) — above the $250K stop-loss deductible. I drafted the impact on the 1/1 UW refresh and queued it pending the carrier\u2019s reimbursement confirmation.', action: 'Review impact', go: () => this.openClient('brightline') },
+      { tag: 'Enrollment anomaly', tagColor: '#9A6700', tagBg: '#FBF1DC', client: 'Cascade County Schools', text: 'April enrollment fell 6.2% in plan HDHP-2 (612 → 574). Cross-checked against the payroll file — a plant-level layoff, not a data error. Exposure basis updated in the 9/1 draft.', action: 'See client', go: () => this.openClient('cascade') },
+      { tag: 'Completion factors re-fit', tagColor: '#9A6700', tagBg: '#FBF1DC', client: 'Harbor Regional Health', text: 'Paid-claims lag shifted ~0.4 months after UMR\u2019s processor migration. I re-fit the factors and back-tested 3 quarters; Q2 IBNP moves $4.21M → $4.58M.', action: 'Review IBNP', go: () => this.setState({ screen: 'queue', expandedQueue: 'harborIBNP' }) },
+      { tag: 'Agent needs attention', tagColor: '#B01E36', tagBg: '#FBEDEA', client: 'Veridian Hotels', text: 'The Cigna portal agent failed sign-in on Jun 5 — the password was likely rotated. May claims aren\u2019t in yet; I\u2019ll retry as soon as credentials are updated.', action: 'Fix credentials', go: () => this.go('agents') }
+    ];
+
+    const waiting = this.QUEUE_DEF.filter(q => S.approvals[q.id] === 'awaiting').map(q => ({
+      title: q.title, type: q.type, client: q.client, oneliner: q.oneliner, chainMini: q.chainMini,
+      review: () => this.setState({ screen: 'queue', expandedQueue: q.id }),
+      approve: () => this.approve(q.id)
+    }));
+
+    const modelLabel = (id) => {
+      if (id === 'cascade') return S.approvals.cascadeUW === 'awaiting' ? { t: '9/1 UW awaiting you', c: '#9A6700' } : S.approvals.cascadeUW === 'approved' ? { t: '9/1 UW approved · with FM', c: '#1E7A4D' } : { t: '9/1 UW — changes requested', c: '#B01E36' };
+      if (id === 'harbor') return S.approvals.harborIBNP === 'awaiting' ? { t: 'Q2 IBNP awaiting you', c: '#9A6700' } : S.approvals.harborIBNP === 'approved' ? { t: 'Q2 IBNP approved', c: '#1E7A4D' } : { t: 'Q2 IBNP — changes requested', c: '#B01E36' };
+      if (id === 'orion') return S.approvals.orionMonthly === 'awaiting' ? { t: 'May report awaiting you', c: '#9A6700' } : S.approvals.orionMonthly === 'approved' ? { t: 'May report delivered', c: '#1E7A4D' } : { t: 'May report — changes requested', c: '#B01E36' };
+      if (id === 'brightline') return { t: 'UW refresh blocked · HCC', c: '#5C6468' };
+      if (id === 'veridian') return { t: 'Feed late · May pending', c: '#B01E36' };
+      return { t: 'All current', c: '#1E7A4D' };
+    };
+    const book = this.CLIENTS.map(c => {
+      const ml = modelLabel(c.id);
+      return { name: c.name, monos: c.monos, ee: c.ee, pmpm: c.pmpm, renewal: c.renewal, alert: c.alert, modelsLabel: ml.t, modelColor: ml.c, team: c.team.map(t => ({ t, name: this.PEOPLE[t].name, bg: this.PEOPLE[t].bg })), go: () => this.openClient(c.id) };
+    });
+
+    // ---- client detail ----
+    const genExp = (ee0, med0, rx0, lr0, eeDrift, tr) => {
+      const out = []; let ee = ee0, med = med0, rx = rx0;
+      const M = ['Dec 25', 'Jan 26', 'Feb 26', 'Mar 26', 'Apr 26', 'May 26'];
+      for (let i = 0; i < 6; i++) {
+        const w = Math.sin(i * 2.7) * 0.018;
+        const mv = med * (1 + w), rv = rx * (1 - w * 0.5);
+        out.push({ m: M[i], ee: Math.round(ee).toLocaleString('en-US'), med: '$' + mv.toFixed(2), rx: '$' + rv.toFixed(2), tot: '$' + (mv + rv).toFixed(2), lr: (lr0 + Math.sin(i * 1.9) * 0.7).toFixed(1) + '%' });
+        ee *= (1 + eeDrift); med *= (1 + tr); rx *= (1 + tr * 1.2);
+      }
+      return out;
+    };
+    const T = { amber: { bg: '#FCF6E9', dot: '#D89C1D' }, red: { bg: '#FBF0ED', dot: '#B01E36' }, iris: { bg: '#F5F4FB', dot: '#5550C7' }, ok: { bg: '#F0F6F2', dot: '#1E7A4D' } };
+    const DETAILS = {
+      cascade: {
+        presence: 'Marcus Reed is viewing now', presenceInitials: 'MR', presenceBg: '#8A6D3B',
+        kpis: [
+          { label: 'Enrollment', value: '2,340', sub: 'employees · 5,102 members', delta: '−1.6% MoM · plant closure', deltaColor: '#9A6700' },
+          { label: 'Paid PMPM · rolling 12', value: '$612.48', sub: 'med $498.20 · Rx $114.28', delta: '+4.9% YoY', deltaColor: '#5C6468' },
+          { label: 'Loss ratio · rolling 12', value: '91.8%', sub: 'vs 92.5% pricing target', delta: '−0.7 pts vs target', deltaColor: '#1E7A4D' },
+          { label: 'IBNP estimate', value: '$2.94M', sub: 'as of May 2026', delta: '≈ 2.1 months of claims', deltaColor: '#5C6468' }
+        ],
+        insights: [
+          { tone: 'amber', title: 'Enrollment dip in HDHP-2', text: 'April fell 612 → 574 employees (−6.2%). Payroll cross-check traces all 38 terminations to the Maple St. plant closure — a true change, not a data error. Carried into the 9/1 exposure basis.' },
+          { tone: 'iris', title: 'ESI rebate timing normalized', text: 'Q1 rebates posted in May ($96K). I normalized PMPM for rebate timing before fitting Rx trend, so May\u2019s figure isn\u2019t artificially low.' },
+          { tone: 'ok', title: 'Stop-loss: quiet period', text: 'No claimants over $200K in the experience period. Specific deductible $300K renews with the plan year.' }
+        ],
+        models: [
+          { name: '9/1 Renewal Underwriting', key: 'cascadeUW', chain: 'Copilot draft → Marcus ✓ → You → Priya releases' },
+          { name: 'Q2 IBNP', fixed: { label: 'Current · approved May 12', color: '#1E7A4D', bg: '#E6F2EB' }, chain: 'Approved by you · released May 12' },
+          { name: 'May Monthly Reporting', fixed: { label: 'Drafting · data complete', color: '#5C6468', bg: '#F0EEE8' }, chain: 'Copilot drafting — ready ~Jun 14' }
+        ],
+        feeds: [
+          { mono: 'UHC', kinds: 'Enrollment · Paid claims · HCC', last: 'Jun 5, 6:04 AM · UHC portal agent', status: 'Current', ok: true },
+          { mono: 'ESI', kinds: 'Rx claims · Rebates', last: 'Jun 6, 6:11 AM · ESI portal agent', status: 'Current', ok: true }
+        ],
+        exp: [
+          { m: 'Dec 25', ee: '2,402', med: '$491.10', rx: '$109.84', tot: '$600.94', lr: '93.0%' },
+          { m: 'Jan 26', ee: '2,395', med: '$487.62', rx: '$111.07', tot: '$598.69', lr: '92.6%' },
+          { m: 'Feb 26', ee: '2,388', med: '$495.30', rx: '$112.40', tot: '$607.70', lr: '92.1%' },
+          { m: 'Mar 26', ee: '2,380', med: '$501.85', rx: '$113.96', tot: '$615.81', lr: '92.0%' },
+          { m: 'Apr 26', ee: '2,342', med: '$512.44', rx: '$115.71', tot: '$628.15', lr: '91.9%' },
+          { m: 'May 26', ee: '2,340', med: '$498.20', rx: '$114.28', tot: '$612.48', lr: '91.8%' }
+        ]
+      },
+      brightline: {
+        presence: null,
+        kpis: [
+          { label: 'Enrollment', value: '1,180', sub: 'employees · 2,710 members', delta: 'steady', deltaColor: '#5C6468' },
+          { label: 'Paid PMPM · rolling 12', value: '$574.10', sub: 'med $462.33 · Rx $111.77', delta: '+8.2% YoY · HCC-driven', deltaColor: '#B01E36' },
+          { label: 'Loss ratio · rolling 12', value: '96.4%', sub: 'vs 93.0% pricing target', delta: '+3.4 pts vs target', deltaColor: '#B01E36' },
+          { label: 'IBNP estimate', value: '$1.62M', sub: 'as of May 2026', delta: '≈ 2.3 months of claims', deltaColor: '#5C6468' }
+        ],
+        insights: [
+          { tone: 'red', title: 'Claimant crossed stop-loss deductible', text: 'Oncology claimant reached $412K paid vs the $250K specific deductible. Expected reimbursement $162K — carrier confirmation due ~Jun 16. The 1/1 UW refresh is drafted and holding on that number.' },
+          { tone: 'iris', title: 'Laser exposure for 1/1', text: 'Based on the treatment plan, I project continued claims of $180–240K over the next policy year. The draft applies the carrier\u2019s indicated laser per policy terms.' }
+        ],
+        models: [
+          { name: '1/1 UW Refresh — HCC impact', key: 'brightlineUW', chain: 'Copilot drafting · blocked on carrier confirmation' },
+          { name: 'May Monthly Reporting', fixed: { label: 'Current · delivered Jun 9', color: '#1E7A4D', bg: '#E6F2EB' }, chain: 'Approved by you · auto-delivered' }
+        ],
+        feeds: [
+          { mono: 'CIG', kinds: 'Enrollment · Paid claims', last: 'Jun 5, 6:02 AM · Cigna portal agent', status: 'Current', ok: true },
+          { mono: 'CVS', kinds: 'Rx claims', last: 'Jun 7, 6:01 AM · CVS portal agent', status: 'Current', ok: true }
+        ],
+        exp: genExp(1182, 448, 104, 95.8, -0.0003, 0.012)
+      },
+      harbor: {
+        presence: 'Tom Alvarez is in the IBNP support', presenceInitials: 'TA', presenceBg: '#3E6B8A',
+        kpis: [
+          { label: 'Enrollment', value: '5,608', sub: 'employees · 12,940 members', delta: '+0.4% MoM', deltaColor: '#5C6468' },
+          { label: 'Paid PMPM · rolling 12', value: '$648.92', sub: 'med $529.40 · Rx $119.52', delta: '+5.6% YoY', deltaColor: '#5C6468' },
+          { label: 'Loss ratio · rolling 12', value: '88.9%', sub: 'vs 91.0% pricing target', delta: '−2.1 pts vs target', deltaColor: '#1E7A4D' },
+          { label: 'IBNP estimate', value: '$4.58M', sub: 'Q2 draft · awaiting you', delta: '+8.8% vs prior method', deltaColor: '#9A6700' }
+        ],
+        insights: [
+          { tone: 'amber', title: 'Paid lag pattern shifted', text: 'UMR\u2019s processor migration in March slowed first-month payment completion from 42% to 38%. I re-fit completion factors on post-migration data and back-tested three quarters (MAE 2.1%).' },
+          { tone: 'ok', title: 'Experience running favorable', text: 'Rolling-12 loss ratio of 88.9% sits 2.1 points under target. If this holds through Q3, the 7/1/27 renewal supports rate relief.' }
+        ],
+        models: [
+          { name: 'Q2 IBNP Estimate', key: 'harborIBNP', chain: 'Copilot draft → Tom ✓ → You → Priya releases' },
+          { name: '7/1 Renewal Underwriting', fixed: { label: 'Released · in vault', color: '#1E7A4D', bg: '#E6F2EB' }, chain: 'Delivered Apr 22 · archived' },
+          { name: 'May Monthly Reporting', fixed: { label: 'Drafting · data complete', color: '#5C6468', bg: '#F0EEE8' }, chain: 'Copilot drafting — ready ~Jun 14' }
+        ],
+        feeds: [
+          { mono: 'UMR', kinds: 'Enrollment · Paid claims · HCC', last: 'Jun 5, 6:33 AM · UMR portal agent', status: 'Current', ok: true },
+          { mono: 'ESI', kinds: 'Rx claims · Rebates', last: 'Jun 6, 6:11 AM · ESI portal agent', status: 'Current', ok: true }
+        ],
+        exp: genExp(5560, 512, 110, 89.6, 0.002, 0.006)
+      },
+      orion: {
+        presence: null,
+        kpis: [
+          { label: 'Enrollment', value: '3,420', sub: 'employees · 7,810 members', delta: 'steady', deltaColor: '#5C6468' },
+          { label: 'Paid PMPM · rolling 12', value: '$538.21', sub: 'med $441.08 · Rx $97.13', delta: '+4.1% YoY', deltaColor: '#5C6468' },
+          { label: 'Loss ratio · YTD', value: '87.4%', sub: 'vs 90.5% pricing target', delta: '−3.1 pts vs target', deltaColor: '#1E7A4D' },
+          { label: 'IBNP estimate', value: '$2.18M', sub: 'as of May 2026', delta: '≈ 1.9 months of claims', deltaColor: '#5C6468' }
+        ],
+        insights: [
+          { tone: 'ok', title: 'Clean month', text: 'May reconciled to the penny against Aetna control totals. No new claimants over $200K, enrollment steady, loss ratio in line with seasonality.' },
+          { tone: 'iris', title: '10/1 renewal runway', text: 'I\u2019ll open the 10/1 renewal study on Jul 1 with claims through June. On current experience, early read is a low-single-digit action.' }
+        ],
+        models: [
+          { name: 'May Monthly Reporting', key: 'orionMonthly', chain: 'Copilot draft → Marcus ✓ → You → auto-deliver' },
+          { name: 'Q2 IBNP', fixed: { label: 'Current · approved Apr 30', color: '#1E7A4D', bg: '#E6F2EB' }, chain: 'Approved by you · released Apr 30' }
+        ],
+        feeds: [
+          { mono: 'AET', kinds: 'Enrollment · Paid claims · HCC', last: 'Jun 5, 7:02 AM · Aetna portal agent', status: 'Current', ok: true }
+        ],
+        exp: genExp(3415, 432, 95, 86.8, 0.0004, 0.005)
+      },
+      veridian: {
+        presence: null,
+        kpis: [
+          { label: 'Enrollment', value: '880', sub: 'employees · 1,905 members', delta: '−0.2% MoM', deltaColor: '#5C6468' },
+          { label: 'Paid PMPM · rolling 12', value: '$591.34', sub: 'med $478.85 · Rx $112.49', delta: '+6.0% YoY', deltaColor: '#5C6468' },
+          { label: 'Loss ratio · rolling 12', value: '93.2%', sub: 'vs 92.0% pricing target', delta: '+1.2 pts vs target', deltaColor: '#9A6700' },
+          { label: 'IBNP estimate', value: '$0.71M', sub: 'as of Apr 2026', delta: 'May data pending', deltaColor: '#B01E36' }
+        ],
+        insights: [
+          { tone: 'red', title: 'May claims not yet ingested', text: 'The Cigna portal agent failed sign-in on Jun 5 — password likely rotated on the carrier side. May reporting is on hold; I\u2019ll retry the moment credentials are updated.' },
+          { tone: 'amber', title: 'Loss ratio drifting above target', text: 'Rolling-12 sits 1.2 points over target, driven by Q1 inpatient claims. Worth watching ahead of the 11/1 renewal study (opens Aug 1).' }
+        ],
+        models: [
+          { name: 'May Monthly Reporting', fixed: { label: 'Blocked · feed late', color: '#B01E36', bg: '#FBEDEA' }, chain: 'Waiting on Cigna data — agent retrying' },
+          { name: 'Q2 IBNP', fixed: { label: 'Current · approved May 2', color: '#1E7A4D', bg: '#E6F2EB' }, chain: 'Approved by Priya · released May 2' }
+        ],
+        feeds: [
+          { mono: 'CIG', kinds: 'Enrollment · Paid claims · Rx', last: 'Jun 5 · sign-in failed — credentials rotated', status: 'Failed', ok: false }
+        ],
+        exp: genExp(884, 465, 108, 93.5, -0.001, 0.008)
+      },
+      summit: {
+        presence: null,
+        kpis: [
+          { label: 'Enrollment', value: '1,975', sub: 'employees · 4,420 members', delta: '+0.1% MoM', deltaColor: '#5C6468' },
+          { label: 'Paid PMPM · rolling 12', value: '$556.47', sub: 'med $451.20 · Rx $105.27', delta: '+3.8% YoY', deltaColor: '#5C6468' },
+          { label: 'Loss ratio · rolling 12', value: '84.1%', sub: 'vs 89.0% pricing target', delta: '−4.9 pts vs target', deltaColor: '#1E7A4D' },
+          { label: 'IBNP estimate', value: '$1.05M', sub: 'as of May 2026', delta: '≈ 1.8 months of claims', deltaColor: '#5C6468' }
+        ],
+        insights: [
+          { tone: 'ok', title: 'Renewal closed out', text: 'The 7/1 underwriting was approved and delivered May 28 (+2.9% action). Final file is archived in the vault as released.' },
+          { tone: 'iris', title: 'Favorable experience continues', text: 'Best loss ratio in your book. Generic dispensing rate at 91.4% after the formulary change — Rx PMPM flat YoY.' }
+        ],
+        models: [
+          { name: '7/1 Renewal Underwriting', fixed: { label: 'Released · in vault', color: '#1E7A4D', bg: '#E6F2EB' }, chain: 'Delivered May 28 · archived as sent' },
+          { name: 'May Monthly Reporting', fixed: { label: 'Current · delivered Jun 8', color: '#1E7A4D', bg: '#E6F2EB' }, chain: 'Approved by you · auto-delivered' }
+        ],
+        feeds: [
+          { mono: 'UHC', kinds: 'Enrollment · Paid claims · HCC', last: 'Jun 5, 6:04 AM · UHC portal agent', status: 'Current', ok: true },
+          { mono: 'CVS', kinds: 'Rx claims', last: 'Jun 7, 6:01 AM · CVS portal agent', status: 'Current', ok: true }
+        ],
+        exp: genExp(1972, 438, 102, 84.6, 0.0003, 0.004)
+      }
+    };
+
+    const cBase = this.CLIENTS.find(c => c.id === S.clientId) || this.CLIENTS[0];
+    const det = DETAILS[S.clientId] || DETAILS.cascade;
+    const cv = {
+      name: cBase.name, meta: cBase.meta,
+      presence: det.presence, presenceInitials: det.presenceInitials || '', presenceBg: det.presenceBg || '#8A6D3B',
+      kpis: det.kpis,
+      insights: det.insights.map(i => ({ title: i.title, text: i.text, bg: T[i.tone].bg, dot: T[i.tone].dot })),
+      models: det.models.map(m => {
+        let st;
+        if (m.fixed) st = { label: m.fixed.label, color: m.fixed.color, bg: m.fixed.bg };
+        else { const s = STATUS[S.approvals[m.key]]; st = { label: s.label, color: s.color, bg: s.bg }; }
+        const tab = /Underwriting|UW /.test(m.name) ? 'uw' : /IBNP/.test(m.name) ? 'ibnp' : 'exp';
+        return { name: m.name, chain: m.chain, status: st.label, stColor: st.color, stBg: st.bg, openTab: () => this.setState({ clientTab: tab }), canReview: !!m.key && S.approvals[m.key] === 'awaiting', go: () => this.setState({ screen: 'queue', expandedQueue: m.key }) };
+      }),
+      feeds: det.feeds.map(f => ({ mono: f.mono, kinds: f.kinds, last: f.last, status: f.status, stColor: f.ok ? '#1E7A4D' : '#B01E36', stBg: f.ok ? '#E6F2EB' : '#FBEDEA' })),
+      exp: det.exp
+    };
+
+    this.buildTabs(cv, S, cBase, STATUS);
+
+    // ---- queue ----
+    const queue = this.QUEUE_DEF.map(q => {
+      const st = STATUS[S.approvals[q.id]];
+      const open = S.expandedQueue === q.id;
+      const chain = q.chain.map((s, i) => {
+        const status = S.approvals[q.id];
+        let mode = 'next';
+        if (q.id === 'brightlineUW') mode = i === 0 ? 'now' : 'next';
+        else if (status === 'awaiting') mode = i < 2 ? 'done' : i === 2 ? 'now' : 'next';
+        else if (status === 'approved') mode = i <= 2 ? 'done' : 'now';
+        else mode = i < 2 ? 'done' : 'next';
+        return {
+          n: s.n, d: i === 2 && status === 'approved' ? 'approved just now' : s.d, line: i < q.chain.length - 1,
+          mark: mode === 'done' ? '✓' : (i + 1),
+          cBg: mode === 'done' ? '#1E7A4D' : mode === 'now' ? '#fff' : '#F4F2EE',
+          cColor: mode === 'done' ? '#fff' : mode === 'now' ? '#B01E36' : '#9AA09B',
+          cBorder: mode === 'done' ? '#1E7A4D' : mode === 'now' ? '#B01E36' : '#E2DFD8',
+          weight: mode === 'now' ? 600 : 500,
+          nColor: mode === 'next' ? '#8E938F' : '#181B1E'
+        };
+      });
+      return {
+        title: q.title, type: q.type, client: q.client, summary: q.summary, diffs: q.diffs, chain,
+        statusLabel: st.label, stColor: st.color, stBg: st.bg,
+        open, chev: open ? 180 : 0,
+        toggle: () => this.setState({ expandedQueue: open ? null : q.id }),
+        canApprove: S.approvals[q.id] === 'awaiting',
+        canTweak: !!q.tweakable,
+        approveIt: () => this.approve(q.id),
+        tweakIt: () => this.setState({ tweakOpen: true }),
+        sendBack: () => this.sendBack(q.id)
+      };
+    });
+
+    // ---- agents ----
+    const agents = S.agents.map(a => ({
+      carrier: a.carrier, mono: a.mono, pulls: a.pulls, clients: a.clients, sched: a.sched, last: a.last,
+      failed: a.status === 'failed',
+      statusLabel: a.status === 'ok' ? 'Healthy' : a.status === 'failed' ? 'Needs attention' : 'Scheduled',
+      stColor: a.status === 'ok' ? '#1E7A4D' : a.status === 'failed' ? '#B01E36' : '#5C6468',
+      stBg: a.status === 'ok' ? '#E6F2EB' : a.status === 'failed' ? '#FBEDEA' : '#F0EEE8',
+      border: a.status === 'failed' ? '#F0D4CE' : '#E8E5DF',
+      lastColor: a.status === 'failed' ? '#B01E36' : '#33383B',
+      fix: () => {
+        const agents2 = S.agents.map(x => x.id === a.id ? Object.assign({}, x, { status: 'ok', last: 'Jun 12, 9:41 AM · credentials updated · 2 files ingested' }) : x);
+        this.setState({ agents: agents2 });
+        this.showToast('Cigna agent retried successfully — May files ingested for Veridian Hotels.');
+      }
+    }));
+
+    // ---- wizard ----
+    const wd = S.wizStep;
+    const stepLabels = { 1: 'Step 1 of 4 · Choose the carrier portal', 2: 'Step 2 of 4 · What should it pull?', 3: 'Step 3 of 4 · Which clients does this cover?', 4: 'Step 4 of 4 · Credentials & schedule' };
+    const canNext = (wd === 1 && S.wizCarrier) || (wd === 2 && S.wizSel.length > 0) || (wd === 3 && S.wizCl.length > 0) || wd === 4;
+    const wizard = {
+      wizardOpen: S.wizardOpen, wizStepLabel: stepLabels[wd],
+      wizIs1: wd === 1, wizIs2: wd === 2, wizIs3: wd === 3, wizIs4: wd === 4,
+      wizDots: [1, 2, 3, 4].map(i => ({ bg: i <= wd ? '#B01E36' : '#E8E5DF' })),
+      wizCarriers: this.WIZ_CARRIERS.map(c => ({ mono: c.mono, name: c.name, border: S.wizCarrier === c.name ? '#B01E36' : '#E8E5DF', bg: S.wizCarrier === c.name ? '#FBF0ED' : '#fff', pick: () => this.setState({ wizCarrier: c.name }) })),
+      wizTypes: this.WIZ_TYPES.map(t => {
+        const on = S.wizSel.includes(t.id);
+        return { name: t.name, sub: t.sub, border: on ? '#B01E36' : '#E8E5DF', bg: on ? '#FBF0ED' : '#fff', boxBg: on ? '#B01E36' : '#fff', boxBorder: on ? '#B01E36' : '#D9D6CF', mark: on ? '✓' : '', pick: () => this.setState({ wizSel: on ? S.wizSel.filter(x => x !== t.id) : S.wizSel.concat([t.id]) }) };
+      }),
+      wizClients: this.CLIENTS.map(c => {
+        const on = S.wizCl.includes(c.id);
+        return { name: c.name, border: on ? '#B01E36' : '#E2DFD8', bg: on ? '#FBF0ED' : '#fff', color: on ? '#B01E36' : '#454B4E', pick: () => this.setState({ wizCl: on ? S.wizCl.filter(x => x !== c.id) : S.wizCl.concat([c.id]) }) };
+      }),
+      wizBackLabel: wd === 1 ? 'Cancel' : '← Back',
+      wizNextLabel: wd === 4 ? 'Create agent' : 'Continue →',
+      wizNextOpacity: canNext ? 1 : 0.45,
+      onWizDay: (e) => this.setState({ wizDay: e.target.value }),
+      wizBack: () => wd === 1 ? this.setState({ wizardOpen: false }) : this.setState({ wizStep: wd - 1 }),
+      wizNext: () => {
+        if (!canNext) return;
+        if (wd < 4) { this.setState({ wizStep: wd + 1 }); return; }
+        const typeNames = { enr: 'Enrollment', clm: 'Paid claims', hcc: 'HCC' };
+        const newAgent = {
+          id: 'a' + (S.agents.length + 1) + Math.random().toString(36).slice(2, 5),
+          carrier: S.wizCarrier, mono: (this.WIZ_CARRIERS.find(c => c.name === S.wizCarrier) || {}).mono || '—',
+          pulls: S.wizSel.map(t => typeNames[t]).join(' · '),
+          clients: this.CLIENTS.filter(c => S.wizCl.includes(c.id)).map(c => c.name).join(', '),
+          sched: S.wizDay, last: 'Never run — first run Jul 5', status: 'new'
+        };
+        this.setState({ agents: S.agents.concat([newAgent]), wizardOpen: false, wizStep: 1, wizCarrier: null, wizSel: [], wizCl: [] });
+        this.showToast('Agent created — it will sign in and pull files on the 5th, then ingest automatically.');
+      },
+      openWizard: () => this.setState({ wizardOpen: true, wizStep: 1, wizCarrier: null, wizSel: [], wizCl: [] }),
+      closeWizard: () => this.setState({ wizardOpen: false })
+    };
+
+    // ---- copilot ----
+    const chatVm = S.chat.map(m => ({
+      text: m.text, artifact: !!m.artifact,
+      align: m.role === 'user' ? 'flex-end' : 'flex-start',
+      bg: m.role === 'user' ? '#181B1E' : '#F7F6FC',
+      color: m.role === 'user' ? '#FAF9F7' : '#33383B',
+      border: m.role === 'user' ? '#181B1E' : '#E6E3F5'
+    }));
+    const chips = [
+      { q: 'Why did April enrollment drop?', ask: () => this.ask('enroll') },
+      { q: 'Model Rx trend at 10.5%', ask: () => this.ask('scenario') },
+      { q: 'Where does the 9/1 renewal stand?', ask: () => this.ask('renewal') }
+    ];
+    const artifactRows = [
+      { label: 'Rx trend', cur: '9.2%', scn: '10.5%', d: '+1.3 pts', dColor: '#B01E36', bg: '#fff', weight: 500 },
+      { label: 'Medical trend', cur: '7.1%', scn: '7.1%', d: '—', dColor: '#9AA09B', bg: '#fff', weight: 500 },
+      { label: 'Projected Rx PMPM', cur: '$124.91', scn: '$126.78', d: '+$1.87', dColor: '#B01E36', bg: '#fff', weight: 500 },
+      { label: 'Projected Med PMPM', cur: '$533.57', scn: '$533.57', d: '—', dColor: '#9AA09B', bg: '#fff', weight: 500 },
+      { label: 'Projected total PMPM', cur: '$658.48', scn: '$660.35', d: '+$1.87', dColor: '#B01E36', bg: '#fff', weight: 500 },
+      { label: 'Required premium PEPM', cur: '$1,435.20', scn: '$1,444.92', d: '+$9.72', dColor: '#B01E36', bg: '#fff', weight: 500 },
+      { label: 'Recommended renewal action', cur: '+5.4%', scn: '+6.1%', d: '+0.7 pts', dColor: '#B01E36', bg: '#FBFAF7', weight: 600 }
+    ];
+
+    // ---- tweak ----
+    const action = (5.4 + (S.tweakMed - 7.1) * 0.85 + (S.tweakRx - 9.2) * 0.30);
+    const titles = { dashboard: 'Home', client: 'Client detail', queue: 'Review queue', agents: 'Data agents', vault: 'Deliverables vault' };
+
+    return Object.assign({
+      isLogin: screen === 'login', isApp,
+      isDashboard: screen === 'dashboard', isClient: screen === 'client', isQueue: screen === 'queue', isAgents: screen === 'agents', isVault: screen === 'vault',
+      doLogin: () => this.setState({ screen: 'dashboard' }),
+      goHome: () => this.go('dashboard'),
+      goAgents: () => this.go('agents'),
+      screenTitle: titles[screen] || 'Home',
+      navItems, bookNav,
+      presence: [{ t: 'PS', name: 'Priya Shah — online', bg: '#5550C7' }, { t: 'MR', name: 'Marcus Reed — online', bg: '#8A6D3B' }, { t: 'DK', name: 'You', bg: '#181B1E' }],
+      awaitingCount: awaitingIds.length,
+      alerts, waiting, noneWaiting: waiting.length === 0, book,
+      cv, queue, agents, vault: this.VAULT.map(v => Object.assign({}, v, { openIt: () => this.showToast('Opening the archived copy — exactly the file released on ' + v.date + '.') })),
+      // copilot
+      copilotPanelOpen: isApp && S.copilotOpen && !S.copilotExpanded,
+      copilotExpanded: S.copilotExpanded,
+      copilotContext: screen === 'client' ? 'Context: ' + cBase.name : 'Context: your full book',
+      toggleCopilot: () => this.setState({ copilotOpen: !S.copilotOpen }),
+      expandCopilot: () => this.setState({ copilotExpanded: true, copilotOpen: true }),
+      collapseCopilot: () => this.setState({ copilotExpanded: false }),
+      askAboutClient: () => this.setState({ copilotOpen: true }),
+      chat: chatVm, chips, typing: S.typing,
+      chatKey: (e) => { if (e.key === 'Enter' && e.target.value.trim()) { const q = e.target.value.trim(); e.target.value = ''; this.genericAnswer(q); } },
+      artifactReady: S.artifactReady, artifactRows,
+      savedAnalyses: S.savedAnalyses,
+      saveAnalysis: () => {
+        if (S.artifactSaved) return;
+        this.setState({ artifactSaved: true, savedAnalyses: [{ title: 'Rx trend sensitivity — Cascade County Schools', meta: 'Jun 12, 2026 · Dana Kim with Copilot' }].concat(S.savedAnalyses) });
+        this.showToast('Analysis saved — you can reference it any time from the workspace or the client page.');
+      },
+      saveBtnLabel: S.artifactSaved ? '✓ Saved' : 'Save analysis',
+      saveBtnBg: S.artifactSaved ? '#E6F2EB' : '#B01E36',
+      saveBtnColor: S.artifactSaved ? '#1E7A4D' : '#fff',
+      copilotBtnBg: (S.copilotOpen || S.copilotExpanded) ? '#E6E4F8' : '#EFEEFA',
+      copilotBtnColor: '#5550C7',
+      // tweak
+      tweakOpen: S.tweakOpen,
+      tweakMed: S.tweakMed, tweakRx: S.tweakRx,
+      tweakMedLabel: S.tweakMed.toFixed(1) + '%', tweakRxLabel: S.tweakRx.toFixed(1) + '%',
+      tweakAction: (action >= 0 ? '+' : '') + action.toFixed(1) + '%',
+      onTweakMed: (e) => this.setState({ tweakMed: parseFloat(e.target.value) }),
+      onTweakRx: (e) => this.setState({ tweakRx: parseFloat(e.target.value) }),
+      closeTweak: () => this.setState({ tweakOpen: false }),
+      applyTweak: () => {
+        const approvals = Object.assign({}, this.state.approvals); approvals.cascadeUW = 'approved';
+        this.setState({ approvals, tweakOpen: false });
+        this.showToast('Assumptions updated (' + (action >= 0 ? '+' : '') + action.toFixed(1) + '% action) and approved — routed to Priya Shah for release.');
+      },
+      stop: (e) => e.stopPropagation(),
+      toast: S.toast
+    }, wizard);
+  }
+}
+</script>
+</body>
+</html>
