@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  ::selection{background:oklch(0.76 0.15 158 / 0.3);}
+  input, textarea{font-family:'IBM Plex Sans',sans-serif;}
+  textarea{resize:vertical;}
+</style>
+</helmet>
+
+<div style="min-height:100vh; background:oklch(0.145 0.012 265); background-image:radial-gradient(oklch(0.30 0.02 265 / 0.45) 1px, transparent 1px); background-size:26px 26px; padding:30px 30px 60px; font-family:'IBM Plex Sans',system-ui,sans-serif;">
+  <div style="max-width:1500px; margin:0 auto; min-width:960px;">
+
+    <!-- HEADER -->
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:22px;">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:oklch(0.76 0.15 158); margin-bottom:10px;">Reference Architecture &nbsp;·&nbsp; editable</div>
+        <h1 style="font-family:'Space Grotesk',sans-serif; font-size:34px; font-weight:700; letter-spacing:-0.015em; color:oklch(0.97 0.005 265); margin:0; line-height:1.05;">AI-Driven Actuarial Platform</h1>
+        <p style="font-family:'IBM Plex Sans',sans-serif; font-size:14.5px; color:oklch(0.68 0.012 265); margin:10px 0 0; max-width:680px; line-height:1.5;">Three pillars &mdash; <span style="color:oklch(0.74 0.13 200);">Data</span>, <span style="color:oklch(0.70 0.15 292);">Models</span>, <span style="color:oklch(0.81 0.13 80);">Delivery</span> &mdash; with <span style="color:oklch(0.76 0.15 158);">AI&nbsp;/&nbsp;Agents</span> and <span style="color:oklch(0.75 0.16 18);">UI&nbsp;/&nbsp;UX</span> cutting across all of them.</p>
+      </div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 18px;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.12em; color:oklch(0.55 0.012 265); text-transform:uppercase; margin-right:4px;">Trace a flow</span>
+      <sc-for list="{{ flowButtons }}" as="f" hint-placeholder-count="4">
+        <button onClick="{{ f.pick }}" style="display:inline-flex; align-items:center; gap:7px; font-family:'IBM Plex Sans',sans-serif; font-size:12.5px; font-weight:500; padding:7px 13px; border-radius:999px; cursor:pointer; transition:all .14s ease; background:{{ f.bg }}; color:{{ f.fg }}; border:1px solid {{ f.bd }};">
+          <span style="width:8px; height:8px; border-radius:50%; background:{{ f.dot }}; flex:none;"></span>{{ f.title }}
+        </button>
+      </sc-for>
+      <button onClick="{{ clearAll }}" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em; padding:7px 12px; border-radius:999px; cursor:pointer; background:transparent; color:oklch(0.6 0.012 265); border:1px solid oklch(0.30 0.02 265); transition:all .14s ease;" style-hover="color:oklch(0.85 0.01 265); border-color:oklch(0.45 0.02 265);">RESET</button>
+    </div>
+
+    <!-- MAIN -->
+    <div style="display:flex; gap:20px; align-items:flex-start;">
+
+      <!-- DIAGRAM -->
+      <div style="flex:1; min-width:0;">
+
+        <!-- pillar headers -->
+        <div style="display:flex; gap:10px; margin-bottom:11px;">
+          <div style="width:104px; flex:none;"></div>
+          <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="3">
+            <div onClick="{{ p.pick }}" style="flex:1; cursor:pointer; padding:11px 15px; border-radius:11px; background:oklch(0.185 0.014 265); border:1px solid oklch(0.30 0.02 265); border-top:3px solid {{ p.color }}; transition:background .14s ease;" style-hover="background:oklch(0.225 0.016 265);">
+              <div style="display:flex; align-items:baseline; gap:9px;">
+                <div style="font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:600; color:{{ p.color }};">{{ p.name }}</div>
+                <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:oklch(0.5 0.012 265); letter-spacing:0.04em;">{{ p.tag }}</div>
+              </div>
+              <div style="font-family:'IBM Plex Sans',sans-serif; font-size:11.5px; color:oklch(0.64 0.012 265); margin-top:3px; line-height:1.35;">{{ p.desc }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- rows -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <sc-for list="{{ rows }}" as="row" hint-placeholder-count="5">
+            <div style="display:flex; gap:10px; align-items:stretch;">
+              <!-- lane rail -->
+              <div style="width:104px; flex:none; display:flex; flex-direction:column; justify-content:center; gap:6px; padding:2px 4px;">
+                <div style="width:3px; height:20px; border-radius:2px; background:{{ row.laneColor }};"></div>
+                <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:600; letter-spacing:0.05em; color:{{ row.laneColor }}; text-transform:uppercase; line-height:1.25;">{{ row.lane }}</div>
+                <div style="font-family:'IBM Plex Sans',sans-serif; font-size:9.5px; color:oklch(0.5 0.012 265); line-height:1.3;">{{ row.laneLabel }}</div>
+              </div>
+
+              <!-- full-width gateway -->
+              <sc-if value="{{ row.full }}" hint-placeholder-val="">
+                <div onClick="{{ row.gateway.select }}" style="flex:1; position:relative; cursor:pointer; border-radius:12px; padding:14px 18px; background:linear-gradient(180deg, oklch(0.24 0.04 158 / 0.55), oklch(0.20 0.025 158 / 0.4)); border:1px solid oklch(0.5 0.1 158 / 0.55); transition:transform .12s ease, box-shadow .12s ease, opacity .2s ease; opacity:{{ row.gateway.opacity }}; box-shadow:{{ row.gateway.ring }};" style-hover="transform:translateY(-2px);">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+                    <div>
+                      <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.05em; color:oklch(0.82 0.13 158);">mcp/gateway</div>
+                      <div style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:600; color:oklch(0.97 0.01 265); margin-top:2px;">MCP Gateway &amp; Registry</div>
+                      <div style="font-family:'IBM Plex Sans',sans-serif; font-size:12px; color:oklch(0.72 0.03 158); margin-top:3px;">The single front door to every MCP server &mdash; discovery · auth · rate-limit · audit.</div>
+                    </div>
+                    <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                      <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:oklch(0.78 0.1 158); background:oklch(0.3 0.06 158 / 0.4); border:1px solid oklch(0.5 0.08 158 / 0.4); padding:4px 9px; border-radius:6px;">model-mcp</span>
+                      <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:oklch(0.78 0.1 158); background:oklch(0.3 0.06 158 / 0.4); border:1px solid oklch(0.5 0.08 158 / 0.4); padding:4px 9px; border-radius:6px;">carrier-mcp</span>
+                      <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:oklch(0.78 0.1 158); background:oklch(0.3 0.06 158 / 0.4); border:1px solid oklch(0.5 0.08 158 / 0.4); padding:4px 9px; border-radius:6px;">platform-mcp</span>
+                    </div>
+                  </div>
+                  <sc-if value="{{ row.gateway.badge }}" hint-placeholder-val="">
+                    <div style="position:absolute; top:-9px; left:-9px; width:22px; height:22px; border-radius:50%; background:{{ row.gateway.badgeColor }}; color:#0b0d12; font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.55);">{{ row.gateway.badge }}</div>
+                  </sc-if>
+                </div>
+              </sc-if>
+
+              <!-- standard cells -->
+              <sc-if value="{{ row.notFull }}" hint-placeholder-val="{{ true }}">
+                <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="3">
+                  <div onDragOver="{{ cell.onDragOver }}" onDrop="{{ cell.onDrop }}" onDragLeave="{{ cell.onDragLeave }}" style="flex:1; min-width:0; min-height:62px; background:{{ row.tint }}; border-radius:11px; padding:8px; display:flex; flex-direction:column; gap:8px; transition:box-shadow .12s ease; box-shadow:{{ cell.dropShadow }};">
+                    <sc-for list="{{ cell.nodes }}" as="item" hint-placeholder-count="2">
+                      <div draggable="{{ item.drag }}" onDragStart="{{ item.onDragStart }}" onDragEnd="{{ item.onDragEnd }}" onClick="{{ item.select }}" style="position:relative; background:oklch(0.215 0.015 265); border:1px solid oklch(0.31 0.02 265); border-left:3px solid {{ item.accent }}; border-radius:9px; padding:9px 12px 10px; cursor:grab; transition:transform .12s ease, box-shadow .12s ease, opacity .2s ease, border-color .12s ease; opacity:{{ item.opacity }}; box-shadow:{{ item.ring }};" style-hover="transform:translateY(-2px); border-color:oklch(0.46 0.03 265);">
+                        <div style="font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.03em; color:{{ item.accent }}; margin-bottom:3px; opacity:0.92;">{{ item.label }}</div>
+                        <div style="font-family:'IBM Plex Sans',sans-serif; font-size:13px; font-weight:600; color:oklch(0.95 0.005 265); line-height:1.25;">{{ item.title }}</div>
+                        <sc-if value="{{ item.badge }}" hint-placeholder-val="">
+                          <div style="position:absolute; top:-9px; right:-9px; width:21px; height:21px; border-radius:50%; background:{{ item.badgeColor }}; color:#0b0d12; font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 7px rgba(0,0,0,.55);">{{ item.badge }}</div>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                    <button onClick="{{ cell.addNode }}" style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.05em; color:oklch(0.48 0.012 265); background:transparent; border:1px dashed oklch(0.33 0.02 265); border-radius:8px; padding:6px; cursor:pointer; transition:all .14s ease;" style-hover="color:oklch(0.82 0.01 265); border-color:oklch(0.5 0.02 265);">+ box</button>
+                  </div>
+                </sc-for>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside style="width:344px; flex:none; position:sticky; top:24px; background:oklch(0.185 0.014 265); border:1px solid oklch(0.30 0.02 265); border-radius:14px; padding:20px; min-height:420px;">
+
+        <!-- OVERVIEW -->
+        <sc-if value="{{ showOverview }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:oklch(0.6 0.012 265); margin-bottom:12px;">How to read &amp; edit</div>
+            <p style="font-family:'IBM Plex Sans',sans-serif; font-size:13px; color:oklch(0.78 0.01 265); line-height:1.55; margin:0 0 14px;">Columns are your three pillars. Rows are the layers of the stack. The two tinted rows &mdash; <span style="color:oklch(0.75 0.16 18);">UI/UX</span> and <span style="color:oklch(0.76 0.15 158);">AI/Agents</span> &mdash; cut across all three pillars.</p>
+            <div style="background:oklch(0.22 0.016 265); border:1px solid oklch(0.30 0.02 265); border-radius:10px; padding:12px 14px; margin-bottom:18px;">
+              <div style="font-family:'IBM Plex Sans',sans-serif; font-size:12px; color:oklch(0.74 0.012 265); line-height:1.6;"><b style="color:oklch(0.92 0.01 265);">Drag</b> a box to move it between cells (its color follows the column).<br><b style="color:oklch(0.92 0.01 265);">+ box</b> adds a new box to a cell.<br><b style="color:oklch(0.92 0.01 265);">Click</b> a box, then <b style="color:oklch(0.92 0.01 265);">Edit</b> to customize or delete it.</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:9px; margin-bottom:20px;">
+              <div style="display:flex; gap:9px; align-items:flex-start;"><span style="width:9px; height:9px; border-radius:2px; background:oklch(0.74 0.13 200); margin-top:4px; flex:none;"></span><span style="font-size:12px; color:oklch(0.72 0.012 265); line-height:1.4;"><b style="color:oklch(0.9 0.01 265);">Data</b> &mdash; source of truth: UW sets, versions, secrets, lineage.</span></div>
+              <div style="display:flex; gap:9px; align-items:flex-start;"><span style="width:9px; height:9px; border-radius:2px; background:oklch(0.70 0.15 292); margin-top:4px; flex:none;"></span><span style="font-size:12px; color:oklch(0.72 0.012 265); line-height:1.4;"><b style="color:oklch(0.9 0.01 265);">Models</b> &mdash; engines wrapped once, exposed as API + MCP.</span></div>
+              <div style="display:flex; gap:9px; align-items:flex-start;"><span style="width:9px; height:9px; border-radius:2px; background:oklch(0.81 0.13 80); margin-top:4px; flex:none;"></span><span style="font-size:12px; color:oklch(0.72 0.012 265); line-height:1.4;"><b style="color:oklch(0.9 0.01 265);">Delivery</b> &mdash; authoring, the publish gate, and the Angular dashboard.</span></div>
+            </div>
+
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:oklch(0.6 0.012 265); margin-bottom:11px;">Jump to a decision</div>
+            <div style="display:flex; flex-wrap:wrap; gap:7px;">
+              <sc-for list="{{ focus }}" as="fc" hint-placeholder-count="6">
+                <button onClick="{{ fc.pick }}" style="font-family:'IBM Plex Sans',sans-serif; font-size:11.5px; padding:6px 11px; border-radius:8px; cursor:pointer; background:oklch(0.24 0.016 265); color:oklch(0.8 0.01 265); border:1px solid oklch(0.33 0.02 265); transition:all .14s ease;" style-hover="background:oklch(0.29 0.02 265); color:oklch(0.95 0.01 265);">{{ fc.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- DETAIL (read-only) -->
+        <sc-if value="{{ showDetail }}" hint-placeholder-val="">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px;">
+              <div style="min-width:0;">
+                <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.04em; color:{{ selected.accent }}; margin-bottom:6px;">{{ selected.label }}</div>
+                <h2 style="font-family:'Space Grotesk',sans-serif; font-size:21px; font-weight:600; color:oklch(0.97 0.005 265); margin:0; line-height:1.15;">{{ selected.title }}</h2>
+              </div>
+              <sc-if value="{{ selected.editable }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex; gap:6px; flex:none;">
+                  <button onClick="{{ selected.startEdit }}" style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.04em; padding:6px 10px; border-radius:7px; cursor:pointer; background:oklch(0.26 0.016 265); color:oklch(0.85 0.01 265); border:1px solid oklch(0.34 0.02 265);" style-hover="background:oklch(0.31 0.02 265);">EDIT</button>
+                  <button onClick="{{ selected.del }}" style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.04em; padding:6px 10px; border-radius:7px; cursor:pointer; background:transparent; color:oklch(0.62 0.14 25); border:1px solid oklch(0.4 0.1 25 / 0.6);" style-hover="background:oklch(0.3 0.08 25 / 0.4);">DEL</button>
+                </div>
+              </sc-if>
+            </div>
+            <div style="display:flex; gap:7px; margin-bottom:14px; flex-wrap:wrap;">
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; padding:4px 9px; border-radius:6px; background:oklch(0.26 0.016 265); color:{{ selected.accent }}; border:1px solid oklch(0.34 0.02 265);">{{ selected.pillarName }}</span>
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; padding:4px 9px; border-radius:6px; background:oklch(0.24 0.014 265); color:oklch(0.66 0.012 265); border:1px solid oklch(0.32 0.02 265);">{{ selected.lane }}</span>
+            </div>
+            <p style="font-family:'IBM Plex Sans',sans-serif; font-size:13.5px; color:oklch(0.84 0.01 265); line-height:1.5; margin:0 0 18px;">{{ selected.role }}</p>
+
+            <sc-if value="{{ selected.hasWhy }}" hint-placeholder-val="">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:oklch(0.58 0.012 265); margin-bottom:10px;">Why it lives here</div>
+                <div style="display:flex; flex-direction:column; gap:11px; margin-bottom:18px;">
+                  <sc-for list="{{ selected.why }}" as="w" hint-placeholder-count="3">
+                    <div style="display:flex; gap:10px; align-items:flex-start;">
+                      <span style="width:5px; height:5px; border-radius:50%; background:{{ selected.accent }}; margin-top:7px; flex:none;"></span>
+                      <span style="font-family:'IBM Plex Sans',sans-serif; font-size:12.5px; color:oklch(0.76 0.012 265); line-height:1.5;">{{ w }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ selected.decision }}" hint-placeholder-val="">
+              <div style="background:oklch(0.22 0.02 158 / 0.4); border:1px solid oklch(0.45 0.08 158 / 0.4); border-radius:9px; padding:12px 14px;">
+                <div style="font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.14em; text-transform:uppercase; color:oklch(0.78 0.12 158); margin-bottom:6px;">Key decision</div>
+                <div style="font-family:'IBM Plex Sans',sans-serif; font-size:12.5px; color:oklch(0.85 0.02 158); line-height:1.5;">{{ selected.decision }}</div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- EDIT form -->
+        <sc-if value="{{ showEdit }}" hint-placeholder-val="">
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:oklch(0.76 0.15 158); margin-bottom:16px;">Edit box</div>
+
+            <label style="font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(0.58 0.012 265); display:block; margin-bottom:5px;">Title</label>
+            <input value="{{ edit.title }}" onChange="{{ edit.onTitle }}" style="width:100%; background:oklch(0.135 0.012 265); border:1px solid oklch(0.34 0.02 265); border-radius:8px; padding:9px 11px; font-size:14px; font-weight:600; color:oklch(0.96 0.005 265); margin-bottom:14px; outline:none;">
+
+            <label style="font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(0.58 0.012 265); display:block; margin-bottom:5px;">Label (mono id)</label>
+            <input value="{{ edit.label }}" onChange="{{ edit.onLabel }}" style="width:100%; background:oklch(0.135 0.012 265); border:1px solid oklch(0.34 0.02 265); border-radius:8px; padding:9px 11px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:oklch(0.9 0.01 265); margin-bottom:14px; outline:none;">
+
+            <label style="font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(0.58 0.012 265); display:block; margin-bottom:5px;">Role</label>
+            <textarea onChange="{{ edit.onRole }}" rows="3" style="width:100%; background:oklch(0.135 0.012 265); border:1px solid oklch(0.34 0.02 265); border-radius:8px; padding:9px 11px; font-size:13px; color:oklch(0.9 0.01 265); margin-bottom:14px; outline:none; line-height:1.45;">{{ edit.role }}</textarea>
+
+            <label style="font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(0.58 0.012 265); display:block; margin-bottom:5px;">Why it lives here &mdash; one per line</label>
+            <textarea onChange="{{ edit.onWhy }}" rows="5" style="width:100%; background:oklch(0.135 0.012 265); border:1px solid oklch(0.34 0.02 265); border-radius:8px; padding:9px 11px; font-size:12.5px; color:oklch(0.9 0.01 265); margin-bottom:14px; outline:none; line-height:1.5;">{{ edit.whyText }}</textarea>
+
+            <label style="font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(0.58 0.012 265); display:block; margin-bottom:5px;">Key decision (optional)</label>
+            <textarea onChange="{{ edit.onDecision }}" rows="2" style="width:100%; background:oklch(0.135 0.012 265); border:1px solid oklch(0.34 0.02 265); border-radius:8px; padding:9px 11px; font-size:12.5px; color:oklch(0.9 0.01 265); margin-bottom:18px; outline:none; line-height:1.5;">{{ edit.decision }}</textarea>
+
+            <div style="display:flex; gap:8px;">
+              <button onClick="{{ edit.save }}" style="flex:1; font-family:'IBM Plex Sans',sans-serif; font-size:13px; font-weight:600; padding:10px; border-radius:9px; cursor:pointer; background:oklch(0.76 0.15 158); color:#0b0d12; border:none;" style-hover="background:oklch(0.82 0.15 158);">Save</button>
+              <button onClick="{{ edit.cancel }}" style="font-family:'IBM Plex Sans',sans-serif; font-size:13px; padding:10px 16px; border-radius:9px; cursor:pointer; background:transparent; color:oklch(0.7 0.012 265); border:1px solid oklch(0.34 0.02 265);" style-hover="color:oklch(0.9 0.01 265);">Cancel</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- FLOW -->
+        <sc-if value="{{ showFlow }}" hint-placeholder-val="">
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:{{ flow.color }}; margin-bottom:8px;">End-to-end flow</div>
+            <h2 style="font-family:'Space Grotesk',sans-serif; font-size:20px; font-weight:600; color:oklch(0.97 0.005 265); margin:0 0 8px; line-height:1.18;">{{ flow.title }}</h2>
+            <p style="font-family:'IBM Plex Sans',sans-serif; font-size:12.5px; color:oklch(0.7 0.012 265); line-height:1.5; margin:0 0 18px;">{{ flow.blurb }}</p>
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <sc-for list="{{ flow.steps }}" as="s" hint-placeholder-count="5">
+                <div onClick="{{ s.pick }}" style="display:flex; gap:12px; align-items:flex-start; cursor:pointer; padding:9px 8px; border-radius:8px; transition:background .12s ease;" style-hover="background:oklch(0.24 0.016 265);">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex:none;">
+                    <span style="width:22px; height:22px; border-radius:50%; background:{{ flow.color }}; color:#0b0d12; font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; display:flex; align-items:center; justify-content:center;">{{ s.n }}</span>
+                    <span style="width:1px; flex:1; min-height:8px; background:oklch(0.34 0.02 265); margin-top:2px;"></span>
+                  </div>
+                  <div style="padding-top:1px;">
+                    <div style="font-family:'IBM Plex Sans',sans-serif; font-size:13px; font-weight:600; color:oklch(0.93 0.01 265); line-height:1.25;">{{ s.title }}</div>
+                    <div style="font-family:'IBM Plex Sans',sans-serif; font-size:11.5px; color:oklch(0.64 0.012 265); line-height:1.4; margin-top:2px;">{{ s.note }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+      </aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1400,&quot;height&quot;:920}}">
+class Component extends DCLogic {
+  state = Object.assign({ selectedId:null, activeFlow:null, editingId:null, editDraft:null, dragId:null, dragOverCell:null }, this.buildDefaults());
+
+  buildDefaults() {
+    const nodes = JSON.parse(JSON.stringify(this.content()));
+    const placement = {};
+    this.layout().forEach(r => {
+      if (r.full) return;
+      ['data','models','delivery'].forEach(col => { placement[r.key + ':' + col] = [...((r.cols && r.cols[col]) || [])]; });
+    });
+    return { nodes, placement };
+  }
+
+  C() {
+    return {
+      data:'oklch(0.74 0.13 200)', models:'oklch(0.70 0.15 292)', delivery:'oklch(0.81 0.13 80)',
+      ai:'oklch(0.76 0.15 158)', ux:'oklch(0.75 0.16 18)', neutral:'oklch(0.62 0.012 265)',
+    };
+  }
+
+  content() {
+    return {
+      n_explorer:{ title:'Version Explorer', label:'ui/version-explorer',
+        role:'Browse UW Sets to Versions, inspect assumptions and results, and launch reviews.',
+        why:['A read/write window onto the versioned domain model — it never calls models directly.',"Where an actuary opens 'UW Set 2026 → Apr-26' to compare against Mar-26.",'The launch point for human review of agent-proposed assumptions before publish.'] },
+      n_studio:{ title:'Agent & Model Studio', label:'ui/agent-studio',
+        role:'Author and configure agents — clone templates, scope to a client, attach client-specific prompts and skills.',
+        why:["'Already-configured agents' are templates here; clone one, scope it to a client + UW set, then layer a custom skill or prompt.",'Picks which MCP tools an agent may call — least-privilege, per client.','Authoring only: it writes Agent Definitions, it does not execute them.'],
+        decision:'Keep authoring separate from execution. The Studio produces definitions as data; the Runtime consumes them.' },
+      n_dashboard:{ title:'Angular Dashboard', label:'app/angular-dashboard',
+        role:'The presentation layer. Read-only views of published versions and results.',
+        why:['Reads exclusively from the Read API — never from draft state or models directly.','Sees a version only after it clears the Publish / Promotion Gate.','Keeps presentation fully decoupled from the config layer and its churn.'] },
+      n_chat:{ title:'Chatbot', label:'ui/chatbot',
+        role:'A conversational surface over the whole tool and agent fabric.',
+        why:['Runs on the same orchestration fabric as agents — just an interactive entry point.',"Ask 'why did Apr-26 IBNR move?' and it traverses model + platform MCP tools.",'Embeds inside both the Config UI and the Dashboard.'] },
+      n_agentstore:{ title:'Agent Definition Store', label:'svc/agent-defs',
+        role:'Versioned, client-scoped agent definitions — prompt, skills, allowed tools, triggers.',
+        why:['Definitions are data, not code — versioned like everything else on the platform.','Each client gets its own agent instances; a template change can be diffed and rolled out.','The store is the seam that keeps authoring, storage, and runtime independent.'],
+        decision:'Treat an agent instance as a versionable, per-client record — not a hardcoded config.' },
+      n_platformmcp:{ title:'Platform MCP', label:'mcp/platform',
+        role:'The tool agents use to read and write UW Sets, Versions, and assumptions.',
+        why:["Without this, agents cannot actually create the 'Apr-26' version — this is the mechanism.",'Enforces the version lifecycle (draft → review) so agents can never publish directly.','Every write is stamped into the Audit / Lineage Log.'] },
+      n_runtime:{ title:'Agent Runtime', label:'svc/agent-runtime',
+        role:'Executes agent definitions on a hosted agent SDK and runs the tool loop.',
+        why:['Loads a definition, connects only to its allowed tools via the Gateway, runs the loop.','A hosted SDK (Claude Agent SDK / Assistants) means less loop plumbing to own — you own the tools and the policy.','Stateless workers; state lives in the DB and Audit log, so any run is reproducible.'] },
+      n_orchestrator:{ title:'Chatbot Orchestrator', label:'svc/chat-orchestrator',
+        role:'Routes chat turns to tools and agents and manages conversation context.',
+        why:['Shares the Runtime and Gateway with agents — one tool fabric, two entry points.','Decides when a turn needs a model call, a data lookup, or a full agent run.'] },
+      n_scheduler:{ title:'Scheduler / Triggers', label:'svc/scheduler',
+        role:'Fires agents on a schedule or on events — a new carrier file, a month close.',
+        why:['Autonomous work means agents run without a human kicking off each one.','e.g. monthly: pull carrier data, build the new projection version, then flag it for review.'] },
+      n_gateway:{ title:'MCP Gateway & Registry', label:'mcp/gateway',
+        role:'The single front door to every MCP server — discovery, auth, rate-limiting, audit.',
+        why:["This is the answer to 'where do MCP servers live': behind one gateway, centrally governed.",'Agents and the chatbot discover tools here rather than hardwiring endpoints.','Central place for per-client auth scoping, rate limits, and a complete tool-call audit trail.'],
+        decision:'Agents never hold direct model or DB credentials — the gateway brokers and logs every call.' },
+      n_connectors:{ title:'Carrier Data Connectors', label:'mcp/carrier-*',
+        role:'Integration MCP servers that pull from carrier portals.',
+        why:['One connector per carrier/portal; credentials drawn from the Secrets Vault, per client.',"Exposed as tools so an agent can 'go pull this client''s latest carrier file.'",'Lands and normalizes data before anything reaches the domain DB.'] },
+      n_cores:{ title:'Model Cores — IBNR · UW · Pricing', label:'lib/model-cores',
+        role:'The deterministic actuarial engines. The math. No AI inside.',
+        why:['Pure, versioned, reproducible — the same inputs always give the same outputs.','The agentic layer reasons and orchestrates; the cores compute. Keep them separate.','Wrapped once, then exposed through two facades (REST + MCP) over this same core.'],
+        decision:'Determinism lives here; intelligence lives in the agents. Never blur the two.' },
+      n_rest:{ title:'REST API Facade', label:'api/models-rest',
+        role:'The programmatic interface to the cores — for the dashboard, batch jobs, and integrations.',
+        why:['The deterministic face: Angular, scheduled batch runs, and external systems.','Calls the same core as the MCP face, so there is no logic drift between paths.'] },
+      n_modelmcp:{ title:'Model MCP Servers', label:'mcp/model-*',
+        role:'The agent / LLM face of the very same model cores.',
+        why:['A thin adapter: it describes each model as a tool and calls the identical core service.','This is the one-core-two-faces pattern — REST + MCP, never forked logic.','As you wrap more models, each new one automatically appears to agents via the Gateway.'],
+        decision:'Wrap a model once as an internal service; the REST and MCP servers are thin adapters over it.' },
+      n_gate:{ title:'Publish / Promotion Gate', label:'svc/publish-gate',
+        role:'Human-approved promotion of a draft version to the presentation layer.',
+        why:['Config → Presentation is a gate, not a live mirror — this preserves human-in-the-loop.','Agents and actuaries produce drafts; a person approves; only then does it reach the dashboard.','Records who approved what and when — the governance seam regulators care about.'],
+        decision:'Nothing reaches the Angular dashboard without clearing this gate.' },
+      n_readapi:{ title:'Read API / Projections', label:'api/read',
+        role:'A read-optimized API and materialized projections that feed the dashboard.',
+        why:['Separates read load and shape from the transactional config DB (CQRS-lite).','Only ever serves published versions.'] },
+      n_sql:{ title:'SQL — UW Sets → Versions', label:'db/domain',
+        role:'The source of truth. The Set → Version hierarchy is the spine of the platform.',
+        why:['UW Set 2026 → { Mar-26, Apr-26, … }; every agent or model output is a new version row.','Versions plus draft/published status drive the entire lifecycle.','Everything else on the platform is a producer or consumer of these rows.'] },
+      n_object:{ title:'Object Store', label:'store/objects',
+        role:'Large artifacts — exhibits, model outputs, raw carrier files.',
+        why:['Keeps blobs out of SQL; versions reference artifacts by key.'] },
+      n_vault:{ title:'Secrets Vault', label:'store/secrets',
+        role:'Per-client carrier credentials and API keys.',
+        why:['Connectors fetch credentials at run-time, scoped to the client — never stored in agent definitions.',"The core of multi-tenant isolation: one client''s secrets never cross tenant lines."] },
+      n_audit:{ title:'Audit / Lineage Log', label:'store/audit',
+        role:'An append-only record of every tool call, model run, and version mutation.',
+        why:['Lineage: each version records which agent, model, and assumptions produced it.','Reproduce or defend any number months later — essential for actuarial governance.','Fed by the Gateway, the Platform MCP, and the Publish Gate.'],
+        decision:'Lineage is not optional — make audit a first-class store, not an afterthought.' },
+      n_registry:{ title:'Model Registry & Artifacts', label:'store/model-reg',
+        role:'Versioned model code, parameters, and build artifacts.',
+        why:['Pin which model version produced a result; promote or roll back models independently of data.'] },
+      n_views:{ title:'Published Views', label:'store/read-views',
+        role:'The read store the dashboard queries.',
+        why:['Populated only on publish; isolates presentation reads from config writes.'] },
+    };
+  }
+
+  layout() {
+    return [
+      { key:'exp', lane:'Experience', laneLabel:'UI / UX', laneColorKey:'ux', tint:'oklch(0.75 0.16 18 / 0.06)',
+        cols:{ data:['n_explorer'], models:['n_studio'], delivery:['n_dashboard','n_chat'] } },
+      { key:'orch', lane:'AI / Agents', laneLabel:'orchestration', laneColorKey:'ai', tint:'oklch(0.76 0.15 158 / 0.06)',
+        cols:{ data:['n_agentstore','n_platformmcp'], models:['n_runtime'], delivery:['n_orchestrator','n_scheduler'] } },
+      { key:'gw', full:true, lane:'Gateway', laneLabel:'tool fabric', laneColorKey:'ai', gatewayId:'n_gateway' },
+      { key:'svc', lane:'Services', laneLabel:'capability', laneColorKey:'neutral', tint:'transparent',
+        cols:{ data:['n_connectors'], models:['n_cores','n_rest','n_modelmcp'], delivery:['n_gate','n_readapi'] } },
+      { key:'state', lane:'State', laneLabel:'foundation', laneColorKey:'neutral', tint:'transparent',
+        cols:{ data:['n_sql','n_object','n_vault','n_audit'], models:['n_registry'], delivery:['n_views'] } },
+    ];
+  }
+
+  laneMeta() {
+    const m = {};
+    this.layout().forEach(r => { m[r.key] = { lane:r.full ? 'AI / Orchestration' : (r.key==='exp'?'Experience · UI/UX':r.key==='orch'?'AI / Orchestration':r.key==='svc'?'Capability':'Foundation') }; });
+    return m;
+  }
+
+  flows() {
+    return {
+      f_pull:{ title:'Pull carrier data', color:'oklch(0.74 0.13 200)', blurb:'How configured agents autonomously gather a client\u2019s carrier data.',
+        steps:[{ id:'n_studio', note:'Actuary configures a data-pull agent for the client.' },{ id:'n_scheduler', note:'A trigger fires — schedule or new-file event.' },{ id:'n_runtime', note:'The Runtime loads the agent definition.' },{ id:'n_gateway', note:'Requests the carrier tool through the Gateway.' },{ id:'n_connectors', note:'Connector pulls the portal (creds from the Vault).' },{ id:'n_sql', note:'Normalized data lands as version inputs.' },{ id:'n_audit', note:'The pull is logged for lineage.' }] },
+      f_build:{ title:'Build the Apr-26 IBNR version', color:'oklch(0.70 0.15 292)', blurb:'An agent creates a new projection version inside an existing UW set.',
+        steps:[{ id:'n_studio', note:'Agent scoped to UW Set 2026 with a client skill.' },{ id:'n_runtime', note:'The Runtime executes the agent.' },{ id:'n_gateway', note:'Calls model + platform tools via the Gateway.' },{ id:'n_modelmcp', note:'The IBNR core runs deterministically.' },{ id:'n_platformmcp', note:'Writes results as a new DRAFT version (Apr-26).' },{ id:'n_sql', note:'A version row is created under UW Set 2026.' },{ id:'n_audit', note:'Assumptions and model version are recorded.' }] },
+      f_publish:{ title:'Review & publish', color:'oklch(0.81 0.13 80)', blurb:'How config-layer work crosses the gate into the presentation layer.',
+        steps:[{ id:'n_explorer', note:'Actuary reviews Apr-26 vs Mar-26 assumptions.' },{ id:'n_gate', note:'Approves — promotes the draft version.' },{ id:'n_readapi', note:'Read projections are rebuilt.' },{ id:'n_views', note:'Published views are updated.' },{ id:'n_dashboard', note:'The Angular dashboard shows the new version.' }] },
+      f_chat:{ title:'Chatbot answers', color:'oklch(0.75 0.16 18)', blurb:'A natural-language question resolved over the same tool fabric.',
+        steps:[{ id:'n_chat', note:"User asks 'why did Apr-26 IBNR move?'" },{ id:'n_orchestrator', note:'The orchestrator plans the tool calls.' },{ id:'n_gateway', note:'Routes the calls through the Gateway.' },{ id:'n_modelmcp', note:'Re-runs or inspects the model.' },{ id:'n_platformmcp', note:'Reads the version and its assumptions.' },{ id:'n_chat', note:'Answers with cited lineage.' }] },
+    };
+  }
+
+  moveNode(id, target) {
+    this.setState(s => {
+      const placement = {};
+      for (const k in s.placement) placement[k] = s.placement[k].filter(x => x !== id);
+      placement[target] = [...(placement[target] || []), id];
+      return { placement };
+    });
+  }
+
+  createNode(cellKey) {
+    const id = 'n_' + Math.random().toString(36).slice(2, 8);
+    const base = { title:'New box', label:'custom/new', role:'Describe what this box does.', why:[], decision:'' };
+    this.setState(s => ({
+      nodes: { ...s.nodes, [id]: base },
+      placement: { ...s.placement, [cellKey]: [...(s.placement[cellKey] || []), id] },
+      selectedId: id, editingId: id, activeFlow: null,
+      editDraft: { title:base.title, label:base.label, role:base.role, whyText:'', decision:'' },
+    }));
+  }
+
+  deleteNode(id) {
+    this.setState(s => {
+      const nodes = { ...s.nodes }; delete nodes[id];
+      const placement = {};
+      for (const k in s.placement) placement[k] = s.placement[k].filter(x => x !== id);
+      return { nodes, placement, selectedId:null, editingId:null, editDraft:null };
+    });
+  }
+
+  startEdit(id) {
+    const n = this.state.nodes[id];
+    this.setState({ editingId:id, selectedId:id, activeFlow:null,
+      editDraft: { title:n.title, label:n.label, role:n.role, whyText:(n.why || []).join('\n'), decision:n.decision || '' } });
+  }
+
+  upDraft(key, val) { this.setState(s => ({ editDraft: { ...s.editDraft, [key]: val } })); }
+
+  saveEdit() {
+    this.setState(s => {
+      const id = s.editingId, d = s.editDraft;
+      const why = d.whyText.split('\n').map(x => x.trim()).filter(Boolean);
+      const nodes = { ...s.nodes, [id]: { ...s.nodes[id], title:d.title, label:d.label, role:d.role, why, decision:d.decision } };
+      return { nodes, editingId:null, editDraft:null };
+    });
+  }
+
+  cancelEdit() { this.setState({ editingId:null, editDraft:null }); }
+
+  renderVals() {
+    const C = this.C();
+    const N = this.state.nodes;
+    const placement = this.state.placement;
+    const FL = this.flows();
+    const meta = this.laneMeta();
+    const { selectedId, activeFlow, editingId, dragId, dragOverCell } = this.state;
+    const colColor = { data:C.data, models:C.models, delivery:C.delivery };
+    const pillarName = { data:'Data', models:'Models', delivery:'Delivery', ai:'Cross-cutting · AI' };
+
+    const flow = activeFlow ? FL[activeFlow] : null;
+    const flowIds = flow ? flow.steps.map(s => s.id) : [];
+    const stepIndex = {};
+    flowIds.forEach((id, i) => { if (!(id in stepIndex)) stepIndex[id] = i + 1; });
+
+    const loc = {};
+
+    const makeDisp = (id, accent) => {
+      const n = N[id]; if (!n) return null;
+      const inFlow = flowIds.includes(id);
+      const isSel = selectedId === id;
+      const dim = !!activeFlow && !inFlow;
+      let ring = 'none';
+      if (isSel) ring = '0 0 0 2px ' + accent + ', 0 10px 28px rgba(0,0,0,.5)';
+      else if (inFlow) ring = '0 0 0 1.5px ' + flow.color + ', 0 8px 22px rgba(0,0,0,.45)';
+      return {
+        id, title:n.title, label:n.label, accent,
+        opacity: dim ? '0.24' : '1', ring,
+        badge: inFlow ? String(stepIndex[id]) : '',
+        badgeColor: flow ? flow.color : accent,
+        drag: true,
+        select: () => this.setState({ selectedId:id, activeFlow:null, editingId:null }),
+        onDragStart: (e) => { if (e && e.dataTransfer) { e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain', id); } this.setState({ dragId:id }); },
+        onDragEnd: () => this.setState({ dragId:null, dragOverCell:null }),
+      };
+    };
+
+    const rows = this.layout().map(r => {
+      const laneColor = C[r.laneColorKey];
+      if (r.full) {
+        loc[r.gatewayId] = { col:'ai', lane:'AI / Orchestration' };
+        return { key:r.key, lane:r.lane, laneLabel:r.laneLabel, laneColor, full:true, notFull:false, gateway: makeDisp(r.gatewayId, C.ai), cells:[] };
+      }
+      const cells = ['data','models','delivery'].map(col => {
+        const cellKey = r.key + ':' + col;
+        const ids = placement[cellKey] || [];
+        ids.forEach(id => { loc[id] = { col, lane: meta[r.key].lane }; });
+        let dropShadow = 'none';
+        if (dragId && dragOverCell === cellKey) dropShadow = 'inset 0 0 0 2px ' + colColor[col];
+        else if (dragId) dropShadow = 'inset 0 0 0 1px oklch(0.42 0.02 265)';
+        return {
+          col, dropShadow,
+          nodes: ids.map(id => makeDisp(id, colColor[col])).filter(Boolean),
+          addNode: () => this.createNode(cellKey),
+          onDragOver: (e) => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect='move'; if (this.state.dragOverCell !== cellKey) this.setState({ dragOverCell:cellKey }); },
+          onDragLeave: () => { if (this.state.dragOverCell === cellKey) this.setState({ dragOverCell:null }); },
+          onDrop: (e) => { e.preventDefault(); const id = this.state.dragId || (e.dataTransfer && e.dataTransfer.getData('text/plain')); if (id) this.moveNode(id, cellKey); this.setState({ dragId:null, dragOverCell:null }); },
+        };
+      });
+      return { key:r.key, lane:r.lane, laneLabel:r.laneLabel, laneColor, tint:r.tint, full:false, notFull:true, cells };
+    });
+
+    const pillars = [
+      { key:'data', name:'Data', tag:'pillar i', color:C.data, desc:'Source of truth — UW sets, versions, secrets, lineage.', pick:()=>this.setState({selectedId:'n_sql',activeFlow:null,editingId:null}) },
+      { key:'models', name:'Models', tag:'pillar ii', color:C.models, desc:'Actuarial engines wrapped once, exposed as API + MCP.', pick:()=>this.setState({selectedId:'n_cores',activeFlow:null,editingId:null}) },
+      { key:'delivery', name:'Delivery', tag:'pillar iii', color:C.delivery, desc:'Authoring, the publish gate, and the Angular dashboard.', pick:()=>this.setState({selectedId:'n_gate',activeFlow:null,editingId:null}) },
+    ];
+
+    const flowButtons = Object.keys(FL).map(k => {
+      const f = FL[k]; const active = k === activeFlow;
+      return { key:k, title:f.title, dot:f.color,
+        bg: active ? f.color : 'oklch(0.20 0.015 265)', fg: active ? '#0b0d12' : 'oklch(0.82 0.01 265)', bd: active ? f.color : 'oklch(0.32 0.02 265)',
+        pick: () => this.setState(s => ({ activeFlow: s.activeFlow === k ? null : k, selectedId:null, editingId:null })) };
+    });
+
+    const focus = [
+      { label:'Where MCP servers live', id:'n_gateway' },{ label:'Agent lifecycle', id:'n_runtime' },{ label:'One core, two faces', id:'n_modelmcp' },
+      { label:'Multi-tenancy & audit', id:'n_audit' },{ label:'Chatbot orchestration', id:'n_orchestrator' },{ label:'Versions & publish gate', id:'n_gate' },
+    ].map(f => ({ label:f.label, pick:()=>this.setState({selectedId:f.id,activeFlow:null,editingId:null}) }));
+
+    let selected = null;
+    if (selectedId && N[selectedId]) {
+      const n = N[selectedId];
+      const l = loc[selectedId] || { col:'data', lane:'' };
+      selected = { title:n.title, label:n.label, role:n.role, why:n.why || [], decision:n.decision || '',
+        hasWhy: !!(n.why && n.why.length), accent: colColor[l.col] || C.ai, pillarName: pillarName[l.col] || 'Data', lane: l.lane,
+        editable: selectedId !== 'n_gateway',
+        startEdit: () => this.startEdit(selectedId), del: () => this.deleteNode(selectedId) };
+    }
+
+    const ed = this.state.editDraft;
+    const edit = ed ? { title:ed.title, label:ed.label, role:ed.role, whyText:ed.whyText, decision:ed.decision,
+      onTitle:e=>this.upDraft('title',e.target.value), onLabel:e=>this.upDraft('label',e.target.value),
+      onRole:e=>this.upDraft('role',e.target.value), onWhy:e=>this.upDraft('whyText',e.target.value), onDecision:e=>this.upDraft('decision',e.target.value),
+      save:()=>this.saveEdit(), cancel:()=>this.cancelEdit() } : null;
+
+    const flowPanel = flow ? { title:flow.title, blurb:flow.blurb, color:flow.color,
+      steps: flow.steps.filter(s => N[s.id]).map((s, i) => ({ n:i+1, title:N[s.id].title, note:s.note, pick:()=>this.setState({ selectedId:s.id, activeFlow:null, editingId:null }) })) } : null;
+
+    const showFlow = !!flowPanel;
+    const isEditing = !!editingId && editingId === selectedId && !!edit;
+    const showEdit = !showFlow && isEditing;
+    const showDetail = !showFlow && !showEdit && !!selected;
+    const showOverview = !showFlow && !showEdit && !showDetail;
+
+    return { rows, pillars, flowButtons, focus, selected, edit, flow:flowPanel,
+      showOverview, showDetail, showEdit, showFlow,
+      clearAll: () => this.setState({ selectedId:null, activeFlow:null, editingId:null, editDraft:null }) };
+  }
+}
+</script>
+</body>
+</html>
